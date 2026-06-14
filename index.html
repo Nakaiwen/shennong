@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>神農本草經 · 症候對照</title>
+<title>神農本草經 · 症候對照（全本）</title>
 <style>
   :root{
     --paper:#F4F0E6; --paper-2:#FBF9F2; --paper-3:#EFE9DB;
@@ -18,70 +18,45 @@
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
-  body{
-    background:var(--paper); color:var(--ink);
-    font-family:var(--font-sans);
-    line-height:1.7; -webkit-font-smoothing:antialiased;
-  }
+  body{background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.7;-webkit-font-smoothing:antialiased;}
   .wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px;}
-
-  /* ---- header ---- */
   header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;}
-  .seal{display:inline-flex;align-items:center;justify-content:center;
-    width:46px;height:46px;border:1.5px solid var(--cinnabar);border-radius:6px;
-    color:var(--cinnabar);font-family:var(--font-serif);font-size:13px;line-height:1.05;
-    letter-spacing:1px;text-align:center;flex:none;}
+  .seal{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border:1.5px solid var(--cinnabar);border-radius:6px;color:var(--cinnabar);font-family:var(--font-serif);font-size:13px;line-height:1.05;letter-spacing:1px;text-align:center;flex:none;}
   .title-row{display:flex;align-items:center;gap:16px;}
   h1{font-family:var(--font-serif);font-size:30px;font-weight:500;margin:0;letter-spacing:2px;}
   .subtitle{color:var(--ink-soft);font-size:14px;margin:6px 0 0;letter-spacing:1px;}
-  .disclaimer{margin-top:16px;background:var(--paper-3);border:1px solid var(--line-soft);
-    border-left:3px solid var(--cinnabar);border-radius:0 6px 6px 0;
-    padding:10px 14px;font-size:13px;color:var(--ink-soft);line-height:1.6;}
+  .disclaimer{margin-top:16px;background:var(--paper-3);border:1px solid var(--line-soft);border-left:3px solid var(--cinnabar);border-radius:0 6px 6px 0;padding:10px 14px;font-size:13px;color:var(--ink-soft);line-height:1.6;}
   .disclaimer b{color:var(--cinnabar-ink);font-weight:500;}
-
-  /* ---- controls ---- */
-  .panel{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
-    padding:20px 22px;margin-bottom:24px;}
-  .panel-label{font-family:var(--font-serif);font-size:16px;letter-spacing:1px;
-    color:var(--ink);margin:0 0 4px;}
+  .panel{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:24px;}
+  .panel-label{font-family:var(--font-serif);font-size:16px;letter-spacing:1px;color:var(--ink);margin:0 0 4px;}
   .panel-hint{font-size:13px;color:var(--ink-faint);margin:0 0 16px;}
   .group{margin-bottom:14px;}
   .group:last-child{margin-bottom:0;}
-  .group-name{display:inline-block;min-width:74px;font-size:13px;color:var(--jade-ink);
-    font-family:var(--font-serif);letter-spacing:2px;vertical-align:top;padding-top:6px;}
+  .group-name{display:inline-block;min-width:74px;font-size:13px;color:var(--jade-ink);font-family:var(--font-serif);letter-spacing:2px;vertical-align:top;padding-top:6px;}
   .pills{display:inline-flex;flex-wrap:wrap;gap:8px;width:calc(100% - 80px);}
-  .pill{font-family:var(--font-sans);font-size:13.5px;color:var(--ink-soft);
-    background:var(--paper);border:1px solid var(--line);border-radius:16px;
-    padding:5px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
-    user-select:none;}
+  .pill{font-family:var(--font-sans);font-size:13.5px;color:var(--ink-soft);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:5px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;user-select:none;}
   .pill:hover{border-color:var(--jade);color:var(--jade-ink);}
   .pill[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#fff;}
   .pill:focus-visible{outline:2px solid var(--jade);outline-offset:2px;}
-
-  .filters{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;
-    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);}
+  .filters{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);}
   .filter-block{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-soft);}
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
-  .seg button{font-family:var(--font-sans);font-size:13px;color:var(--ink-soft);
-    background:var(--paper);border:none;border-right:1px solid var(--line);
-    padding:5px 12px;cursor:pointer;transition:background .15s,color .15s;}
+  .seg button{font-family:var(--font-sans);font-size:13px;color:var(--ink-soft);background:var(--paper);border:none;border-right:1px solid var(--line);padding:5px 12px;cursor:pointer;transition:background .15s,color .15s;}
   .seg button:last-child{border-right:none;}
   .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);}
   .seg button:focus-visible{outline:2px solid var(--jade);outline-offset:-2px;}
   .chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;}
   .chk input{width:16px;height:16px;accent-color:var(--cinnabar);cursor:pointer;}
-  .reset{margin-left:auto;font-family:var(--font-sans);font-size:13px;color:var(--ink-faint);
-    background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+  .search{flex:1;min-width:160px;display:flex;align-items:center;gap:8px;}
+  .search input{flex:1;font-family:var(--font-sans);font-size:13.5px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 12px;}
+  .search input:focus-visible{outline:2px solid var(--jade);outline-offset:1px;border-color:var(--jade);}
+  .reset{font-family:var(--font-sans);font-size:13px;color:var(--ink-faint);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
   .reset:hover{color:var(--cinnabar);}
-
-  /* ---- results ---- */
   .result-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;}
-  .result-head h2{font-family:var(--font-serif);font-size:18px;font-weight:500;
-    letter-spacing:1px;margin:0;}
+  .result-head h2{font-family:var(--font-serif);font-size:18px;font-weight:500;letter-spacing:1px;margin:0;}
   .count{font-size:13px;color:var(--ink-faint);}
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
-  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
-    border-left-width:4px;padding:16px 18px;transition:transform .15s,box-shadow .15s;}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);border-left-width:4px;padding:16px 18px;transition:transform .15s,box-shadow .15s;}
   .card.p-up{border-left-color:var(--jade);}
   .card.p-mid{border-left-color:var(--ochre);}
   .card.p-low{border-left-color:var(--cinnabar);}
@@ -89,49 +64,44 @@
   .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
   .herb-name{font-family:var(--font-serif);font-size:21px;font-weight:500;letter-spacing:1px;}
   .alias{font-size:12px;color:var(--ink-faint);margin-left:8px;font-family:var(--font-sans);}
-  .grade{font-size:12px;font-family:var(--font-serif);letter-spacing:1px;padding:2px 9px;
-    border-radius:12px;white-space:nowrap;flex:none;}
+  .grade{font-size:12px;font-family:var(--font-serif);letter-spacing:1px;padding:2px 9px;border-radius:12px;white-space:nowrap;flex:none;}
   .grade.p-up{background:var(--jade-bg);color:var(--jade-ink);}
   .grade.p-mid{background:var(--ochre-bg);color:var(--ochre-ink);}
   .grade.p-low{background:var(--cinnabar-bg);color:var(--cinnabar-ink);}
   .nature{font-size:13px;color:var(--ink-soft);margin:6px 0 10px;letter-spacing:.5px;}
-  .nature .dot{color:var(--line);margin:0 6px;}
-  .origin{font-family:var(--font-serif);font-size:15px;line-height:1.85;color:var(--ink);
-    background:var(--paper-3);border-radius:6px;padding:9px 12px;margin:0 0 12px;letter-spacing:.5px;}
+  .origin{font-family:var(--font-serif);font-size:15px;line-height:1.85;color:var(--ink);background:var(--paper-3);border-radius:6px;padding:9px 12px;margin:0 0 12px;letter-spacing:.5px;}
   .matched{display:flex;flex-wrap:wrap;gap:6px;}
-  .mtag{font-size:12px;background:var(--jade-bg);color:var(--jade-ink);
-    border-radius:11px;padding:2px 9px;}
-  .toxic{margin-top:11px;display:flex;align-items:center;gap:7px;
-    font-size:12.5px;color:var(--cinnabar-ink);background:var(--cinnabar-bg);
-    border-radius:6px;padding:6px 10px;line-height:1.5;}
+  .mtag{font-size:12px;background:var(--jade-bg);color:var(--jade-ink);border-radius:11px;padding:2px 9px;}
+  .toxic{margin-top:11px;display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--cinnabar-ink);background:var(--cinnabar-bg);border-radius:6px;padding:6px 10px;line-height:1.5;}
   .toxic svg{flex:none;}
+  .studynote{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;}
+  .studynote summary{cursor:pointer;font-family:var(--font-serif);font-size:13.5px;color:var(--jade-ink);letter-spacing:1px;list-style:none;display:flex;align-items:center;gap:6px;}
+  .studynote summary::-webkit-details-marker{display:none;}
+  .studynote summary::before{content:"⊕";color:var(--jade);font-size:14px;}
+  .studynote[open] summary::before{content:"⊖";}
+  .studynote summary:focus-visible{outline:2px solid var(--jade);outline-offset:2px;border-radius:4px;}
+  .note-body{font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin-top:8px;text-align:justify;}
+  .note-src{display:block;margin-top:8px;font-size:11.5px;color:var(--ink-faint);}
   .empty{text-align:center;padding:48px 20px;color:var(--ink-faint);}
   .empty .big{font-family:var(--font-serif);font-size:18px;color:var(--ink-soft);margin-bottom:8px;}
-
-  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
-    font-size:12px;color:var(--ink-faint);line-height:1.7;}
-
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-faint);line-height:1.7;}
   @media(max-width:680px){
     .grid{grid-template-columns:1fr;}
     h1{font-size:25px;}
     .group-name{display:block;min-width:0;padding-top:0;margin-bottom:6px;}
     .pills{width:100%;}
-    .reset{margin-left:0;}
   }
-  @media(prefers-reduced-motion:reduce){
-    *{transition:none!important;}
-  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header>
     <div class="title-row">
       <span class="seal">神農<br>本經</span>
       <div>
         <h1>神農本草經 · 症候對照</h1>
-        <p class="subtitle">選擇症候，對照《本經》所載主治藥材</p>
+        <p class="subtitle">全本 352 味 · 選擇症候對照主治，部分藥材附研讀筆記</p>
       </div>
     </div>
     <p class="disclaimer">
@@ -144,7 +114,6 @@
     <p class="panel-label">一、選擇症候</p>
     <p class="panel-hint">可複選；下方依「本經主治命中數」由多到少排列。</p>
     <div id="symptomGroups"></div>
-
     <div class="filters">
       <div class="filter-block">
         <span>三品</span>
@@ -164,32 +133,31 @@
           <button data-q="neutral" aria-pressed="false">平</button>
         </div>
       </div>
-      <label class="chk">
-        <input type="checkbox" id="excludeToxic">
-        <span>排除有毒藥材</span>
-      </label>
+      <label class="chk"><input type="checkbox" id="excludeToxic"><span>排除有毒藥材</span></label>
+    </div>
+    <div class="filters">
+      <div class="search">
+        <span>搜尋</span>
+        <input type="text" id="nameSearch" placeholder="輸入藥名或別名，如：黃連、人參…" aria-label="藥名搜尋">
+      </div>
       <button class="reset" id="resetBtn">清除全部</button>
     </div>
   </section>
 
   <section aria-label="對照結果">
-    <div class="result-head">
-      <h2>對照結果</h2>
-      <span class="count" id="count"></span>
-    </div>
+    <div class="result-head"><h2>對照結果</h2><span class="count" id="count"></span></div>
     <div class="grid" id="results" aria-live="polite"></div>
   </section>
 
   <footer>
-    種子資料庫含 30 味藥，橫跨上、中、下三品，主治原文錄自《神農本草經》。
-    《本經》為後世輯校之作，顧觀光、孫星衍、森立之、尚志鈞等諸家輯本文字略有出入；
-    擴充資料時建議擇定一種底本以求一致。症候標籤為現代對照之歸納，非原典用語。
+    全本共 352 味，橫跨上、中、下三品。主治原文為《神農本草經》原典（公有領域），
+    經由所提供之倪註校勘電子版核錄、簡轉繁體；倪海廈先生之講解註釋未予收錄。
+    《本經》為後世輯校之作，諸家輯本文字略有出入，校讀時可再參底本。
+    部分藥材附「研讀筆記」，係依倪海廈批註本之講解，由我消化後以摘要方式重寫之學習筆記（非逐字原文），目前已完成 16 味，其餘將陸續補上。「症候標籤」為依主治原文自動歸納之現代對照，非原典用語，正式應用前建議由中醫專業再行校訂。
   </footer>
-
 </div>
 
 <script>
-/* ===== 症候詞表（受控詞彙，依九類分組）===== */
 const SYMPTOM_GROUPS = [
   ["呼吸", ["咳嗽","氣喘上氣","喉嚨痛"]],
   ["消化", ["腹痛","腹瀉下利","嘔吐","消化不良","口乾舌燥"]],
@@ -201,123 +169,23 @@ const SYMPTOM_GROUPS = [
   ["瘡瘍外科", ["癰疽瘡瘍","金創跌打"]],
   ["補虛", ["體虛羸瘦","氣短乏力","明目"]],
 ];
-
-/* ===== 藥材資料庫（種子集，主治原文錄自《神農本草經》）=====
-   grade: up=上品 / mid=中品 / low=下品
-   qi:   warm=溫熱 / cold=寒涼 / neutral=平
-   toxic: 是否有毒                                              */
-const DATA = [
-  {name:"人參",alias:"人銜",grade:"up",qi:"cold",nature:"味甘，微寒",toxic:false,
-   origin:"主補五藏，安精神，定魂魄，止驚悸，除邪氣，明目，開心益智。",
-   tags:["體虛羸瘦","氣短乏力","明目","心悸驚悸","心神不寧"]},
-  {name:"甘草",alias:"美草、蜜甘",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
-   origin:"主五藏六府寒熱邪氣，堅筋骨，長肌肉，倍力，金創尰，解毒。",
-   tags:["寒熱往來","腰膝無力","金創跌打","氣短乏力"]},
-  {name:"黃連",alias:"王連",grade:"up",qi:"cold",nature:"味苦，寒",toxic:false,
-   origin:"主熱氣，目痛眥傷泣出，明目，腸澼腹痛下利，婦人陰中腫痛。",
-   tags:["發熱","明目","腹痛","腹瀉下利"]},
-  {name:"乾地黃",alias:"地髓",grade:"up",qi:"cold",nature:"味甘，寒",toxic:false,
-   origin:"主折跌絕筋，傷中，逐血痺，填骨髓，長肌肉。作湯除寒熱積聚。",
-   tags:["關節痺痛","腰膝無力","寒熱往來","金創跌打"]},
-  {name:"茯苓",alias:"茯菟",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
-   origin:"主胸脅逆氣，憂恚驚邪恐悸，心下結痛，寒熱煩滿欬逆，口焦舌乾，利小便。",
-   tags:["心悸驚悸","心神不寧","寒熱往來","氣喘上氣","口乾舌燥","小便不利"]},
-  {name:"白朮",alias:"山薊",grade:"up",qi:"warm",nature:"味苦，溫",toxic:false,
-   origin:"主風寒濕痺死肌，痙，疸，止汗，除熱，消食。",
-   tags:["關節痺痛","發熱","消化不良"]},
-  {name:"菊花",alias:"節華",grade:"up",qi:"neutral",nature:"味苦，平",toxic:false,
-   origin:"主風頭眩腫痛，目欲脫，淚出，皮膚死肌，惡風濕痺。",
-   tags:["明目","關節痺痛"]},
-  {name:"麥門冬",alias:"羊韭",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
-   origin:"主心腹結氣，傷中傷飽，胃絡脈絕，羸瘦短氣。",
-   tags:["消化不良","體虛羸瘦","氣短乏力"]},
-  {name:"五味子",alias:"會及",grade:"up",qi:"warm",nature:"味酸，溫",toxic:false,
-   origin:"主益氣，欬逆上氣，勞傷羸瘦，補不足，強陰，益男子精。",
-   tags:["氣喘上氣","氣短乏力","體虛羸瘦"]},
-  {name:"大棗",alias:"乾棗、美棗",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
-   origin:"主心腹邪氣，安中養脾，平胃氣，補少氣、少津液，身中不足，大驚，和百藥。",
-   tags:["消化不良","心悸驚悸","氣短乏力","口乾舌燥"]},
-  {name:"枸杞",alias:"杞根、地骨",grade:"up",qi:"cold",nature:"味苦，寒",toxic:false,
-   origin:"主五內邪氣，熱中消渴，周痺。久服堅筋骨，輕身不老。",
-   tags:["消渴","關節痺痛","腰膝無力"]},
-  {name:"牛膝",alias:"百倍",grade:"up",qi:"neutral",nature:"味苦、酸",toxic:false,
-   origin:"主寒濕痿痺，四肢拘攣，膝痛不可屈伸，逐血氣，傷熱火爛，墮胎。",
-   tags:["關節痺痛","筋脈拘攣","腰膝無力","經閉"]},
-  {name:"車前子",alias:"當道",grade:"up",qi:"cold",nature:"味甘，寒",toxic:false,
-   origin:"主氣癃，止痛，利水道小便，除濕痺。",
-   tags:["小便不利","關節痺痛"]},
-  {name:"黃耆",alias:"戴糝",grade:"up",qi:"warm",nature:"味甘，微溫",toxic:false,
-   origin:"主癰疽久敗創，排膿止痛，大風癩疾，五痔鼠瘻，補虛，小兒百病。",
-   tags:["癰疽瘡瘍","體虛羸瘦","氣短乏力"]},
-  {name:"細辛",alias:"小辛",grade:"up",qi:"warm",nature:"味辛，溫",toxic:false,
-   origin:"主欬逆，頭痛腦動，百節拘攣，風濕痺痛死肌。",
-   tags:["咳嗽","氣喘上氣","關節痺痛","筋脈拘攣"]},
-  {name:"當歸",alias:"乾歸",grade:"mid",qi:"warm",nature:"味甘，溫",toxic:false,
-   origin:"主欬逆上氣，溫瘧寒熱洗洗在皮膚中，婦人漏下絕子，諸惡創瘍金創。",
-   tags:["氣喘上氣","寒熱往來","發熱","漏下","經閉","癰疽瘡瘍","金創跌打"]},
-  {name:"芍藥",alias:"白朮（別稱）",grade:"mid",qi:"neutral",nature:"味苦，平",toxic:false,
-   origin:"主邪氣腹痛，除血痺，破堅積，寒熱疝瘕，止痛，利小便，益氣。",
-   tags:["腹痛","寒熱往來","小便不利","經閉","氣短乏力"]},
-  {name:"乾薑",alias:"",grade:"mid",qi:"warm",nature:"味辛，溫",toxic:false,
-   origin:"主胸滿欬逆上氣，溫中止血，出汗，逐風濕痺，腸澼下利。",
-   tags:["氣喘上氣","腹瀉下利","關節痺痛"]},
-  {name:"麻黃",alias:"龍沙",grade:"mid",qi:"warm",nature:"味苦，溫",toxic:false,
-   origin:"主中風傷寒頭痛，溫瘧，發表出汗，去邪熱氣，止欬逆上氣，除寒熱，破癥堅積聚。",
-   tags:["咳嗽","氣喘上氣","發熱","惡寒","寒熱往來"]},
-  {name:"葛根",alias:"雞齊根",grade:"mid",qi:"neutral",nature:"味甘，平",toxic:false,
-   origin:"主消渴，身大熱，嘔吐，諸痺，起陰氣，解諸毒。",
-   tags:["發熱","消渴","嘔吐","關節痺痛"]},
-  {name:"黃芩",alias:"腐腸",grade:"mid",qi:"neutral",nature:"味苦，平",toxic:false,
-   origin:"主諸熱黃疸，腸澼洩利，逐水，下血閉，惡創疽蝕火瘍。",
-   tags:["發熱","腹瀉下利","小便不利","經閉","癰疽瘡瘍"]},
-  {name:"知母",alias:"蚳母",grade:"mid",qi:"cold",nature:"味苦，寒",toxic:false,
-   origin:"主消渴熱中，除邪氣，肢體浮腫，下水，補不足，益氣。",
-   tags:["消渴","發熱","水腫","小便不利","氣短乏力"]},
-  {name:"厚朴",alias:"厚皮",grade:"mid",qi:"warm",nature:"味苦，溫",toxic:false,
-   origin:"主中風傷寒，頭痛，寒熱，驚悸氣，血痺，死肌，去三蟲。",
-   tags:["寒熱往來","惡寒","心悸驚悸"]},
-  {name:"桔梗",alias:"利如、白藥",grade:"mid",qi:"warm",nature:"味辛，微溫（有小毒）",toxic:true,
-   origin:"主胸脅痛如刀刺，腹滿腸鳴幽幽，驚恐悸氣。",
-   tags:["腹痛","心悸驚悸","心神不寧"]},
-  {name:"梔子",alias:"木丹",grade:"mid",qi:"cold",nature:"味苦，寒",toxic:false,
-   origin:"主五內邪氣，胃中熱氣，面赤酒皰皶鼻，白癩赤癩創瘍。",
-   tags:["發熱","癰疽瘡瘍"]},
-  {name:"附子",alias:"",grade:"low",qi:"warm",nature:"味辛，溫（大毒）",toxic:true,
-   origin:"主風寒欬逆邪氣，溫中，金創，破癥堅積聚血瘕，寒濕踒躄拘攣，膝痛不能行步。",
-   tags:["氣喘上氣","惡寒","金創跌打","筋脈拘攣","腰膝無力","關節痺痛"]},
-  {name:"大黃",alias:"黃良",grade:"low",qi:"cold",nature:"味苦，寒（峻下）",toxic:true,
-   origin:"主下瘀血，血閉寒熱，破癥瘕積聚，留飲宿食，蕩滌腸胃，推陳致新，通利水穀，調中化食。",
-   tags:["經閉","消化不良","發熱","寒熱往來"]},
-  {name:"半夏",alias:"地文、水玉",grade:"low",qi:"neutral",nature:"味辛，平（有毒）",toxic:true,
-   origin:"主傷寒寒熱，心下堅，下氣，喉咽腫痛，頭眩胸脹，欬逆腸鳴，止汗。",
-   tags:["寒熱往來","發熱","咳嗽","氣喘上氣","喉嚨痛","消化不良"]},
-  {name:"杏核仁",alias:"杏仁",grade:"low",qi:"warm",nature:"味甘，溫（有小毒）",toxic:true,
-   origin:"主欬逆上氣雷鳴，喉痺，下氣，產乳金創，寒心，賁豚。",
-   tags:["咳嗽","氣喘上氣","喉嚨痛","產後","金創跌打"]},
-  {name:"巴豆",alias:"巴菽",grade:"low",qi:"warm",nature:"味辛，溫（大毒）",toxic:true,
-   origin:"主傷寒溫瘧寒熱，破癥瘕結聚堅積，留飲痰癖，大腹水脹，蕩練五藏六府，開通閉塞，利水穀道。",
-   tags:["發熱","寒熱往來","水腫","消化不良"]},
-];
-
+const DATA = [{"name":"丹砂","alias":"硃砂","grade":"up","qi":"cold","nature":"味甘，微寒無毒","toxic":false,"origin":"性味甘，微寒無毒，主治身體五臟百病，可以養精神安魂魄。益氣明目，殺精魅邪惡鬼，久服通神明，不老能化為汞，畏磁石惡鹽水，其色真珠光色如雲母，可折者良。又名硃砂。","tags":["心神不寧","金創跌打","氣短乏力","明目"]},{"name":"雲母","alias":"雲華","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主身皮死肌，中風寒熱，古時在車船上可以除邪氣，安五臟，益子精，明目，久服輕身延年，又名雲華，雲英，雲液，雲沙，磷石。","tags":["惡寒","寒熱往來","明目"]},{"name":"玉泉","alias":"玉桃","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主五臟百病，柔筋強骨，安魂魄，長肌肉益氣，久服耐寒暑，不飢渴，不老神仙，人臨死服五斤，三年色不變，一名玉桃。","tags":["心神不寧","腰膝無力","氣短乏力"]},{"name":"石鐘乳","alias":"虛中","grade":"up","qi":"neutral","nature":"味甘","toxic":false,"origin":"味甘，主咳逆上氣，明目益精，安五臟，通百節利九竅，下乳汁，又名虛中。","tags":["咳嗽","氣喘上氣","關節痺痛","產後","明目"]},{"name":"涅石","alias":"","grade":"up","qi":"cold","nature":"味酸寒","toxic":false,"origin":"味酸寒，主寒熱，洩利白沃，陰蝕惡創，目痛，堅筋骨齒，煉餌服之輕身不老，增年壽。","tags":["腹瀉下利","寒熱往來","腰膝無力","癰疽瘡瘍","明目"]},{"name":"消石","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主五臟積熱，胃張閉，滌去蓄結飲食，推陳致新除邪氣，煉之如膏，久服輕身。","tags":[]},{"name":"樸消","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主百病，除寒熱邪氣，逐六府積聚，結固留癖，能化七十二種石，煉餌服之輕身神仙。","tags":["消化不良","寒熱往來"]},{"name":"滑石","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主身熱洩澼，女子乳難癃閉，利小便，蕩胃中積聚寒熱，益精氣，久服輕身耐飢長生。","tags":["消化不良","發熱","寒熱往來","小便不利","氣短乏力"]},{"name":"石膽（又名膽礬）","alias":"","grade":"up","qi":"cold","nature":"味酸寒","toxic":false,"origin":"味酸寒，主明目目痛金創，諸癇痙，女子陰蝕痛，石淋寒熱，崩中下血，諸邪毒氣，令人有子，煉餌服之不老，久服增壽神仙。能化鐵為銅成金銀。","tags":["寒熱往來","筋脈拘攣","漏下","金創跌打","明目"]},{"name":"空青","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主青盲，耳聾明目利九竅，通血脈，養精神益肝，久服輕身延年不老，能化銅鐵鉛錫作金。吳普曰空青神農甘一經酸，久服有神仙玉女來侍，使人志高。","tags":["明目"]},{"name":"曾青","alias":"","grade":"up","qi":"cold","nature":"味酸小寒","toxic":false,"origin":"味酸小寒，主目痛止淚出，風痺利關節，通九竅，破症瘕積聚，久服輕身不老，能化金銅。","tags":["消化不良","關節痺痛","明目"]},{"name":"禹餘糧","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主咳逆寒熱煩滿，痢赤白，血閉，症瘕大熱，煉餌服之不飢輕身延年。","tags":["咳嗽","心神不寧","發熱","寒熱往來","經閉","漏下"]},{"name":"太一餘糧","alias":"太乙餘糧","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主治咳逆上氣，症瘕血閉，漏下除邪氣，久服耐寒暑不飢，輕身飛行千里神仙。生泰山上，石如甲，甲中有白，白中有黃如雞子黃色，又名太乙餘糧，與禹餘糧同，唯質較佳者。","tags":["咳嗽","氣喘上氣","經閉","漏下"]},{"name":"白石英","alias":"","grade":"up","qi":"warm","nature":"味甘微溫","toxic":false,"origin":"味甘微溫，主消渴，陰萎不足咳逆，膈間久寒益氣除風溼痺，久服輕身延年。形如紫石英，選白澤長者二三寸。","tags":["咳嗽","消渴","關節痺痛","氣短乏力"]},{"name":"紫石英","alias":"","grade":"up","qi":"warm","nature":"味甘溫","toxic":false,"origin":"味甘溫，主心腹咳逆邪氣，補不足，女子風寒在子宮絕孕，十年無子，久服輕身延年。","tags":["咳嗽","惡寒","體虛羸瘦"]},{"name":"青石赤石黃石白石黑石脂等","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主黃疸洩利腸癖膿血，陰蝕下血，赤白邪氣癰腫疽痔，惡瘡頭瘍疥掻，久服補骨髓益氣肥健不飢，輕身延年，五石脂各隨五色補五臟。","tags":["腹瀉下利","腰膝無力","漏下","癰疽瘡瘍","氣短乏力"]},{"name":"白青","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主明目利九竅，耳聾心下邪氣令人吐，殺諸毒三蟲。久服通神明，輕身延年不老。","tags":["明目"]},{"name":"扁青","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主目痛明目，折跌癰腫，金創不療，破積聚解毒氣，利精神，久服輕身不老。神農雷公小寒無毒，治丈夫內絕令人有子。去寒熱風痺，及丈夫莖中百病益精。","tags":["消化不良","寒熱往來","關節痺痛","癰疽瘡瘍","金創跌打","明目"]},{"name":"昌蒲","alias":"蘭蓀","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主風寒溼痺，咳逆上氣，開心孔補五臟，通九竅，明耳目，出聲音，主耳聾癰疽，溫腸胃，止小便利，久服輕身不忘不迷惑延年，生池澤。呂氏春秋雲冬至後五旬七日昌始生，昌者百草之先，於是始耕，又名蘭蓀。即今之菖蒲也。","tags":["咳嗽","氣喘上氣","健忘","惡寒","關節痺痛","小便不利","癰疽瘡瘍"]},{"name":"鞠華","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主風，頭眩腫痛，目欲脫淚出，皮膚死肌，惡風溼痺，久服利氣血，輕身耐老延年，生川野及田野。今之菊花。","tags":["關節痺痛","明目"]},{"name":"人參","alias":"","grade":"up","qi":"cold","nature":"味甘微寒","toxic":false,"origin":"味甘微寒，主補五臟，安精神，定魂魄，止驚悸，除邪氣，明目開心益智，久服輕身延年。採根，竹刀刮，曝幹，無令見風。人形皆具者能做兒啼。","tags":["心悸驚悸","心神不寧","健忘","明目"],"note":"大補元氣的代表藥，通行周身、補五臟之氣，又能生津止渴。多用於久病、虛弱、邪去而正將脫時佐他藥調理。野參力厚，今多以黨參替代，亦可黃耆配甘草代之。用量約五分至三錢，大劑可至一兩。慎用：肺有實熱、陰虛火旺、痘疹初發、傷寒邪熱正盛者忌；反藜蘆。"},{"name":"天門冬","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主諸暴風溼偏痺，強腎髓，殺三蟲去伏屍，久服輕身益氣延年。","tags":["關節痺痛","氣短乏力"]},{"name":"甘草","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主五臟六腑寒熱邪氣，堅筋骨長肌肉倍力，金創腫解毒，久服輕身延年，生河西沙山及上郡。郭璞雲：今甘草蔓延生，葉似荷青黃，莖赤黃有節，節有枝。","tags":["寒熱往來","腰膝無力","金創跌打","氣短乏力"],"note":"號為「眾藥之君」，長於調和氣血、解百毒、緩和藥性。生用偏瀉火解毒，炙用偏補中益氣；入汗劑解肌、入涼劑瀉熱、入潤劑生津、入峻劑護正氣，經方用之極廣。用量生者約五分至錢半、炙者三分至一錢。慎用：性緩善守，排腹中積水時忌，中滿、嘔家、酒家、濕腫脹滿者亦忌；反大戟、甘遂、芫花、海藻。"},{"name":"乾地黃","alias":"地髓","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主折跌絕筋，傷中逐血痺，填骨髓長肌肉，作湯除寒熱積聚，除痺，生者尤良，久服輕身不老，一名地髓。鮮生地根絞汁曬乾曰幹生地，大者今稱大生地，細者稱細生地。","tags":["消化不良","寒熱往來","關節痺痛","腰膝無力","經閉","金創跌打"],"note":"滋陰涼血、逐血痺、填骨髓長肌肉，能除寒熱積聚。本經明言「生者尤良」，鮮生地偏涼血、乾者偏滋養，多用於陰傷、血痺、筋骨折傷。"},{"name":"白朮","alias":"山精","grade":"up","qi":"warm","nature":"味苦","toxic":false,"origin":"味苦，主風寒溼痺，死肌痙疸止汗，除熱消食，作煎餌，久服輕身延年，不飢。一名山精，神藥經雲：必欲長生服山精。","tags":["消化不良","發熱","惡寒","關節痺痛","筋脈拘攣"],"note":"健脾胃要藥，利水去濕、和中調氣。與蒼朮分工：白朮偏補脾補氣，蒼朮偏燥濕發汗。用量約五分至三錢。慎用：陰虛血少、內熱骨蒸、口乾咳血等燥熱證忌；瘡瘍潰後用之反易生膿。"},{"name":"菟絲子","alias":"","grade":"up","qi":"neutral","nature":"味辛平","toxic":false,"origin":"味辛平，主續絕傷，補不足，益氣力肥健，汁去面皯，久服明目，輕身延年。","tags":["體虛羸瘦","氣短乏力","明目"]},{"name":"牛膝","alias":"","grade":"up","qi":"warm","nature":"味苦酸","toxic":false,"origin":"味苦酸，主寒溼痿痺，四肢拘急，膝痛不可屈伸，逐血氣傷熱火爛，墮胎，久服輕身耐老。","tags":["關節痺痛","腰膝無力","經閉","產後"]},{"name":"充蔚子","alias":"益母","grade":"up","qi":"warm","nature":"味辛微溫","toxic":false,"origin":"味辛微溫，主明目益精，除水氣，久服輕身，莖主癮疹癢，可做浴湯，一名益母。","tags":["明目"]},{"name":"女萎","alias":"萎蕤","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主中風暴熱不能動搖，跌筋結肉，諸不足，久服去面黑皯，好顏色，潤澤，輕身不老。又名萎蕤。現名玉竹。郭璞雲藥草也，葉似竹，大者如箭竿有節葉狹而長，表白裡青根大如指長一二尺，可啖。","tags":[]},{"name":"防葵","alias":"梨蓋","grade":"up","qi":"cold","nature":"味辛寒","toxic":false,"origin":"味辛寒，主疝瘕，腸洩，膀胱熱結，溺不下，咳逆，溫瘧，癲癇，驚邪狂走，久服堅骨髓，益氣輕身。又名梨蓋。","tags":["咳嗽","心悸驚悸","寒熱往來","腰膝無力","氣短乏力"]},{"name":"茈胡","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主心腹，去腸胃中結氣，飲食積聚，寒熱邪氣，推陳致新，久服輕身明目益精。現名柴胡。","tags":["消化不良","寒熱往來","明目"]},{"name":"麥門冬","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主心腹結氣，傷中傷飽，胃絡脈絕羸瘦短氣，久服輕身不老，不飢。","tags":["體虛羸瘦","氣短乏力"],"note":"潤肺清火要藥，治肺中伏火、痰多、津少口渴、虛勞客熱，兼能止咳、養胃陰。用量約一至三錢。慎用：性寒，虛寒泄瀉、產後虛寒作瀉者忌；入補藥以酒浸為佳。"},{"name":"獨活","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主風寒所擊，金瘡止痛，賁豚，癇痓，女子疝瘕，久服輕身耐老。此藥有風花不動，無風獨搖。","tags":["氣喘上氣","惡寒","癰疽瘡瘍","金創跌打"]},{"name":"車前子","alias":"當道也","grade":"up","qi":"cold","nature":"味甘寒，無毒","toxic":false,"origin":"味甘寒，無毒，主氣癃，止痛，利水道小便，除溼痺，久服輕身耐老。因喜在牛跡中生，故又名當道也。","tags":["關節痺痛","小便不利"]},{"name":"木香","alias":"","grade":"up","qi":"warm","nature":"味辛","toxic":false,"origin":"味辛。主邪氣，闢毒疫溫鬼，強志，主淋露，久服不夢寤魘寐。","tags":[]},{"name":"署豫","alias":"薯豫、山藥","grade":"up","qi":"warm","nature":"味甘溫","toxic":false,"origin":"味甘溫，主傷中，補虛羸，除寒熱邪氣，補中，益氣力，長肌肉，久服耳目聰明，輕身不飢，延年。又名薯豫。又名山藥。今名淮山。","tags":["寒熱往來","體虛羸瘦","氣短乏力"]},{"name":"薏苡仁","alias":"解蠡","grade":"up","qi":"cold","nature":"味甘微寒","toxic":false,"origin":"味甘微寒，主筋急拘攣不可屈伸，風溼痺，下氣，久服輕身益氣，其根下三蟲，一名解蠡。","tags":["關節痺痛","筋脈拘攣","腰膝無力","氣短乏力"]},{"name":"澤瀉","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主風寒溼痺，乳難消水，養五臟，益氣力，肥健，久服耳目聰明，不飢延年，輕身，面生光，能行水上。其葉如車前草，味亦相似。","tags":["惡寒","關節痺痛","氣短乏力"]},{"name":"遠志","alias":"","grade":"up","qi":"warm","nature":"味苦溫","toxic":false,"origin":"苦溫，主咳逆傷中補不足，除邪氣，利九竅，益智慧，耳目聰明不忘，強志倍力，久服輕身不老。","tags":["咳嗽","健忘","體虛羸瘦","氣短乏力"]},{"name":"龍膽","alias":"","grade":"up","qi":"warm","nature":"味苦澀","toxic":false,"origin":"味苦澀，主骨間寒熱，驚癇邪氣，續絕傷，定五臟，殺蠱毒，久服益智不忘，輕身耐老。","tags":["心悸驚悸","健忘","寒熱往來"]},{"name":"細辛","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主咳逆頭痛，腦動，百節拘攣，風溼痺痛，死肌，久服明目利九竅，輕身長年。岐伯曰無毒。色白者善。","tags":["咳嗽","關節痺痛","筋脈拘攣","明目"]},{"name":"石斛","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平主傷中除痺下氣，補五臟虛勞羸瘦，強陰，久服厚腸胃輕身延年。","tags":["關節痺痛","腰膝無力","體虛羸瘦"]},{"name":"巴戟天","alias":"","grade":"up","qi":"warm","nature":"味辛微溫","toxic":false,"origin":"味辛微溫主大風邪氣，陰痿不起，強筋骨安五臟，補中增智益氣。","tags":["腰膝無力","氣短乏力"]},{"name":"白英","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主寒熱八疽消渴補中益氣，久服輕身延年。","tags":["寒熱往來","消渴","癰疽瘡瘍","氣短乏力"]},{"name":"白蒿","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主五臟邪氣風寒溼痺，補中益氣，長毛髮令黑，療心懸少食常飢，久服輕身耳目聰明不老。","tags":["惡寒","關節痺痛","氣短乏力"]},{"name":"赤箭","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主殺鬼精物蠱毒惡氣，久服益氣力長陰肥健輕身增年。今之天麻。","tags":["氣短乏力"]},{"name":"奄閭子","alias":"","grade":"up","qi":"cold","nature":"味苦微寒","toxic":false,"origin":"味苦微寒，主五臟瘀血，腹中水氣，臚張留熱，風寒溼痺，身體諸痛，久服輕身延年不老。","tags":["惡寒","關節痺痛","經閉"]},{"name":"析蓂子","alias":"","grade":"up","qi":"warm","nature":"味辛微溫","toxic":false,"origin":"味辛微溫，主明目目痛淚出，除痺痛，補五臟益精光，久服輕身不老。","tags":["關節痺痛","明目"]},{"name":"蓍實","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平主益氣充肌，明目聰慧先知，久服不飢不老輕身。","tags":["氣短乏力","明目"]},{"name":"卷柏","alias":"萬歲","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主五臟邪氣，女子陰中寒熱，痛，症瘕，血閉，絕子，久服輕身和顏色。一名萬歲。","tags":["寒熱往來","經閉","產後"]},{"name":"藍實","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主解毒，殺蠱蚑，注鬼，螫毒，久服頭不白輕身。又今俗名青黛。","tags":[]},{"name":"芎窮","alias":"川芎","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主中風入腦，頭痛寒痺，筋攣緩急，金瘡，婦人血閉無子。一名川芎。","tags":["關節痺痛","筋脈拘攣","經閉","癰疽瘡瘍","金創跌打"]},{"name":"蘼蕪","alias":"","grade":"up","qi":"warm","nature":"味辛性溫","toxic":false,"origin":"味辛性溫，主咳逆定驚氣辟邪惡，除蠱毒鬼注，去三蟲，久服通神。即川芎之苗也。","tags":["咳嗽"]},{"name":"黃連","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主熱氣，目痛，眥傷，泣出，明目，腸澼，腹痛，下利，婦人陰中腫痛，久服令人不忘。","tags":["腹痛","腹瀉下利","健忘","發熱","明目"],"note":"清火、除濕、健胃要藥，凡熱證多可用，但須先辨虛熱或實熱——虛熱於清熱中加補虛（如黃連阿膠湯），實熱於清熱中加攻下（如三黃瀉心湯）。長於厚腸胃、治下痢。用量約三分至一錢。慎用：血少氣虛之驚悸煩躁、陽虛作瀉、脾胃虛寒、真陰不足者忌。"},{"name":"絡石","alias":"耐冬、石龍藤","grade":"up","qi":"warm","nature":"味苦溫","toxic":false,"origin":"味苦溫，主風熱死肌癰傷，口乾舌焦，癰腫不消，喉舌腫，水漿不下，久服輕身明目，潤澤好顏色，不老延年。又名耐冬，雲花，為野生常綠藤本，莖有氣根，藉以攀緣於他物上。此藥以石上生者為最佳，故又名石龍藤。","tags":["口乾舌燥","癰疽瘡瘍","明目"]},{"name":"蒺藜子","alias":"刺疾藜","grade":"up","qi":"warm","nature":"味苦溫","toxic":false,"origin":"味苦溫，主惡血，破癥結積聚，喉痺乳難，久服長肌肉，明目輕身。又名刺疾藜。","tags":["喉嚨痛","消化不良","關節痺痛","明目"]},{"name":"黃耆","alias":"","grade":"up","qi":"warm","nature":"味甘微溫","toxic":false,"origin":"味甘微溫，主癰疽久敗瘡，排膿止痛，大風癩疾，五痔鼠瘻，補虛，小兒百病。","tags":["癰疽瘡瘍","體虛羸瘦"]},{"name":"肉鬆容","alias":"肉蓯蓉","grade":"up","qi":"warm","nature":"味甘微溫","toxic":false,"origin":"味甘微溫，主五勞七傷，補中，除莖中寒熱痛，養五臟，強陰益精氣多子，婦人症瘕，久服輕身。一名肉蓯蓉。","tags":["寒熱往來","腰膝無力","體虛羸瘦","氣短乏力"]},{"name":"防風","alias":"","grade":"up","qi":"warm","nature":"味甘溫無毒","toxic":false,"origin":"味甘溫無毒，主大風頭眩痛，惡風，風邪，目盲無所見，風行周身，骨節疼痺煩滿，久服輕身。","tags":["心神不寧","關節痺痛","明目"]},{"name":"蒲黃","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主心腹膀胱寒熱，利小便，止血消瘀血，久服輕身，益氣力延年神仙。","tags":["寒熱往來","經閉","小便不利","氣短乏力"]},{"name":"香蒲","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主五臟心下邪氣，口中爛臭，堅齒明目聰耳，久服輕身耐老。","tags":["明目"]},{"name":"續斷","alias":"","grade":"up","qi":"warm","nature":"味苦微溫","toxic":false,"origin":"味苦微溫，主傷寒，補不足，金瘡癰傷，折跌續筋骨，婦人乳難，久服益氣力。","tags":["惡寒","癰疽瘡瘍","金創跌打","體虛羸瘦","氣短乏力"]},{"name":"漏蘆","alias":"","grade":"up","qi":"cold","nature":"味苦鹹寒","toxic":false,"origin":"味苦鹹寒，主皮膚熱，惡創，疽痔，溼痺，下乳汁，久服輕身益氣，耳聰目明，不老延年。","tags":["關節痺痛","產後","癰疽瘡瘍","氣短乏力"]},{"name":"營實","alias":"","grade":"up","qi":"warm","nature":"味酸溫","toxic":false,"origin":"味酸溫，主癰疽惡創，結肉跌筋，敗創熱氣，陰蝕不瘳，利關節。","tags":["發熱","關節痺痛","癰疽瘡瘍"]},{"name":"天名精","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主瘀血，血瘕欲死，下血止血，利小便，久服輕身耐老。","tags":["經閉","小便不利"]},{"name":"決明子","alias":"","grade":"up","qi":"neutral","nature":"味鹹平","toxic":false,"origin":"味鹹平，主青盲目淫，膚赤白膜，眼赤痛淚出，久服益精光。","tags":["漏下","明目"]},{"name":"丹參","alias":"","grade":"up","qi":"cold","nature":"味苦微寒","toxic":false,"origin":"味苦微寒，主心腹邪氣，腸鳴幽幽如走水，寒熱積聚，破症除瘕，止煩滿益氣。","tags":["消化不良","心神不寧","寒熱往來","氣短乏力"]},{"name":"茜根","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主寒溼，風痺，黃疸，補中，現名茜草。","tags":["關節痺痛","氣短乏力"]},{"name":"飛廉","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主骨節熱，脛重痠疼，久服令人身輕。","tags":["關節痺痛"]},{"name":"五味子","alias":"","grade":"up","qi":"warm","nature":"味酸溫","toxic":false,"origin":"味酸溫，主益氣，咳逆上氣，勞傷羸酸，補不足，強陰，益男子精。","tags":["咳嗽","氣喘上氣","腰膝無力","體虛羸瘦","氣短乏力"],"note":"斂肺滋腎、生津斂汗的代表藥，專治肺虛而似實的咳逆上氣。配伍：肺寒氣逆配乾薑、有痰加半夏、喘加阿膠；黃昏咳（火浮入肺）宜其斂降而忌涼藥。用量約五分至一錢，大劑加倍。慎用：咳嗽初起脈數、有實火、痧疹初發、停飲者均忌。"},{"name":"旋華","alias":"","grade":"up","qi":"warm","nature":"味甘溫","toxic":false,"origin":"味甘溫，主益氣，去面皯黑，色媚好，其根味辛，主腹中寒熱邪氣，利小便，久服不飢輕身。今名旋覆花。","tags":["寒熱往來","小便不利","氣短乏力"]},{"name":"蘭草","alias":"","grade":"up","qi":"neutral","nature":"味辛平","toxic":false,"origin":"味辛平，主利水道，殺蠱毒，闢不祥，久服益氣，輕身不老通神明。","tags":["小便不利","氣短乏力"]},{"name":"蛇床子","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主婦人陰中腫痛，男子陰痿溼癢，除痺氣，利關節，癲癇，惡創，久服輕身。","tags":["關節痺痛","腰膝無力","癰疽瘡瘍"]},{"name":"地膚子","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主膀胱熱，利小便，補中益精氣，久服耳聰目明，輕身耐老。","tags":["小便不利","氣短乏力"]},{"name":"景天","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主大熱，火創身熱煩邪惡氣華，主女人漏下赤白，輕身明目。","tags":["發熱","漏下","明目"]},{"name":"茵陳","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主風溼寒熱，邪氣熱結黃疸，久服輕身，益氣耐老，面白悅。今名茵陳蒿。","tags":["寒熱往來","氣短乏力"]},{"name":"杜若","alias":"杜衡","grade":"up","qi":"warm","nature":"味辛微溫","toxic":false,"origin":"味辛微溫，主胸脅下逆氣，溫中風，入腦戶，頭腫痛，多涕淚出，久服益精明目，輕身。一名杜衡。","tags":["氣喘上氣","明目"]},{"name":"沙參","alias":"","grade":"up","qi":"cold","nature":"味苦微寒","toxic":false,"origin":"味苦微寒，主血積，驚氣，除寒熱，補中益肺氣，久服利人。","tags":["寒熱往來","氣短乏力"]},{"name":"白兔藿","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主蛇虺蜂藌猘狗蔡肉蠱毒。","tags":[]},{"name":"徐長卿","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主鬼物百精蠱毒，疫疾邪惡氣，溫瘧，久服強悍輕身。","tags":["寒熱往來"]},{"name":"石龍芻","alias":"龍鬚草","grade":"up","qi":"cold","nature":"味苦微寒","toxic":false,"origin":"味苦微寒，主心腹邪氣，小便不利，淋閉，風溼，鬼注，惡毒，久服補虛羸，輕身，耳目聰明，延年。一名龍鬚草。","tags":["小便不利","體虛羸瘦"]},{"name":"薇銜","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主風溼痺歷節痛，驚癇吐舌，悸氣賊風，鼠瘻癰腫。今名鹿銜草。","tags":["心悸驚悸","關節痺痛","癰疽瘡瘍"]},{"name":"雲實","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主洩利，腸澼，殺蟲蠱毒，去邪惡結氣，止痛除熱，主見鬼精物，多食令人狂走，久服輕身通神明。","tags":["腹瀉下利","發熱"]},{"name":"王不留行","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主金創止血，逐痛出剌，除風痺內寒，久服輕身耐老。","tags":["關節痺痛","金創跌打"]},{"name":"升麻","alias":"","grade":"up","qi":"warm","nature":"味甘辛","toxic":false,"origin":"味甘辛，主解百毒，殺百老物殃鬼，闢溫疾障邪氣毒蠱，入口皆吐出，中惡腹痛，時氣毒癘，頭痛，寒熱，風腫諸毒，喉痛口瘡，久服不夭。","tags":["腹痛","寒熱往來","癰疽瘡瘍"]},{"name":"青蘘","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主五藏邪氣，風寒溼痺，益氣，補腦髓。堅筋骨。久服耳目聰明，不飢不老增壽，乃巨勝之苗也。今稱胡麻，此植物葉名青蘘，種子名胡麻。","tags":["惡寒","關節痺痛","腰膝無力","氣短乏力"]},{"name":"姑活","alias":"冬葵子","grade":"up","qi":"warm","nature":"味甘溫","toxic":false,"origin":"味甘溫，主大風邪氣，溼痺寒痛。久服輕身益壽耐老，一名冬葵子。","tags":["關節痺痛"]},{"name":"別羈","alias":"","grade":"up","qi":"warm","nature":"味苦微溫","toxic":false,"origin":"味苦微溫，主風寒溼痺，身重四肢疼酸。寒邪歷節痛。","tags":["惡寒","關節痺痛"]},{"name":"屈草","alias":"","grade":"up","qi":"warm","nature":"味苦","toxic":false,"origin":"味苦，主胸脅下痛邪氣腹間寒熱，陰痺，久服輕身益氣耐老。因方藥無人用，今無人識者。","tags":["寒熱往來","關節痺痛","氣短乏力"]},{"name":"淮木","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主久咳上氣，傷中虛羸，女子陰蝕漏下，赤白沃。","tags":["咳嗽","氣喘上氣","漏下"]},{"name":"牡桂","alias":"肉桂、桂枝、桂心","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主上氣咳逆。結氣喉痺吐吸，利關節，補中益氣，久服通神輕身不老。一名肉桂，一名桂枝，一名桂心。桂之供藥有兩種，一曰菌桂，又稱小桂，其皮為肉桂，或稱筒桂：一曰牡桂，又稱大桂，或單稱桂，其皮為官桂，其枝為桂枝。","tags":["咳嗽","氣喘上氣","喉嚨痛","關節痺痛","氣短乏力"],"note":"即桂枝、肉桂之屬，發表解肌要藥，溫經通脈、調和營衛——無汗能發、有汗能止，並善降衝逆之氣。配麻黃柴胡治風寒束表，配桑枝附子牛膝治關節痛，配白芍解肌和中，配葛根發汗退熱；傷寒論用之最多。用量約三分至錢半。慎用：陰虛火炎、溫病大熱、喉症、血證均忌。"},{"name":"菌桂","alias":"肉桂","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主百病，養精神和顏色，為諸藥先聘通使。久服輕身不老，面生光華媚好，常如童子。又名肉桂。","tags":[]},{"name":"松脂","alias":"","grade":"up","qi":"warm","nature":"味苦溫","toxic":false,"origin":"味苦溫，主疽惡創，頭傷白禿，疥搔風氣，安五臟，除熱，久服輕身不老延年。","tags":["發熱","癰疽瘡瘍"]},{"name":"槐實","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主五內邪氣熱，止涎唾，補絕傷，五痔，火創，婦人乳瘕，子藏急痛。","tags":["癰疽瘡瘍"]},{"name":"枸杞","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主五內邪氣，熱中消渴，周痺，久服堅筋骨，輕身不老。","tags":["發熱","消渴","關節痺痛","腰膝無力"]},{"name":"柏實","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主驚悸，安五臟，益氣除溼痺，久服令人悅澤美色，耳目聰明，不飢不老，輕身延年。今名柏子仁。","tags":["心悸驚悸","關節痺痛","氣短乏力"]},{"name":"茯苓","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主胸脅逆氣，憂恚驚邪恐悸，心下結痛，寒熱煩滿，咳逆，口焦舌幹，利小便，久服安魂養神，不飢延年。","tags":["咳嗽","氣喘上氣","腹痛","口乾舌燥","心悸驚悸","心神不寧","寒熱往來","小便不利"],"note":"利水行痰而通補兼長——利水卻不傷正氣，故補瀉皆宜。善安心神、治悸動、除濕開胃止嘔，經方配伍極多（四苓散、苓桂諸方）。用量約錢半至四錢。慎用：腎虛滑精、小便過利或失禁、虛寒者忌。"},{"name":"一○○、酸棗","alias":"","grade":"up","qi":"neutral","nature":"味酸平","toxic":false,"origin":"味酸平，主心腹寒熱，邪結氣聚，四肢痠疼，溼痺，久服安五臟，輕身延年。","tags":["寒熱往來","關節痺痛"]},{"name":"一○一、檗木","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主五臟腸胃中結熱，黃疸，腸痔，止洩利，女下漏下，赤白陰陽蝕瘡。今名黃柏。","tags":["腹瀉下利","消化不良","漏下","癰疽瘡瘍"]},{"name":"一○二、乾漆","alias":"","grade":"up","qi":"warm","nature":"味辛溫，無毒","toxic":false,"origin":"味辛溫，無毒，主絕傷補中，續筋骨，填髓腦安五臟，五緩六急，風寒溼痺，生漆去長蟲，久服輕身耐老。","tags":["惡寒","關節痺痛","氣短乏力"]},{"name":"一○三、五加皮","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主心腹疝氣腹痛，益氣療躄，小兒不能行，疽創陰蝕。","tags":["腹痛","腰膝無力","癰疽瘡瘍","氣短乏力"]},{"name":"一○四、蔓荊實","alias":"","grade":"up","qi":"cold","nature":"味苦微寒","toxic":false,"origin":"味苦微寒，主筋骨間寒熱痺，拘攣明目，堅齒利九竅，去白蟲，久服輕身耐老。","tags":["寒熱往來","關節痺痛","筋脈拘攣","明目"]},{"name":"一○五、辛夷","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主五臟身體，寒風頭腦，面皯，久服下氣，輕身明目，增年耐老。","tags":["明目"]},{"name":"一○六、桑上寄生","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主腰痛，小兒背強，癰腫，安胎充肌膚，堅發齒，長鬚眉，其實明目輕身通神。","tags":["腰膝無力","產後","癰疽瘡瘍","明目"]},{"name":"一○七、杜仲","alias":"","grade":"up","qi":"neutral","nature":"味辛平","toxic":false,"origin":"味辛平，主腰脊痛，補中益精氣，堅筋骨強志，除陰下癢溼，小便餘瀝、久服輕身耐老。","tags":["腰膝無力","小便不利","氣短乏力"]},{"name":"一○八、女貞實","alias":"女貞子","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主補中安五臟，養精神，除百疾，久服肥健，輕身不老。又名女貞子。","tags":["氣短乏力"]},{"name":"一○九、木蘭","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主身大熱在皮膚中，去面熱，赤皰酒皻，惡風瘨疾，陰下癢溼，明耳目。","tags":["發熱"]},{"name":"一一○、蕤核","alias":"","grade":"up","qi":"warm","nature":"味甘溫","toxic":false,"origin":"味甘溫，主心腹邪氣，明目，目赤痛，傷淚出，久服輕身，益氣不飢。","tags":["氣短乏力","明目"]},{"name":"橘柚","alias":"橘皮","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主胸中瘕熱逆氣，利水谷，久服去臭，下氣通神。又名橘皮。今之陳皮。","tags":["氣喘上氣","小便不利"]},{"name":"發髲","alias":"","grade":"up","qi":"warm","nature":"味苦溫","toxic":false,"origin":"味苦溫，主五癃關格不通，利小便水道。療小兒癇，大人痓，仍自還神化。","tags":["小便不利"]},{"name":"龍骨","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主心腹鬼注，精物老魅，咳逆洩利膿血，女子漏下，症瘕堅結，小兒熱氣驚癇。齒，主小兒大人驚癇癲疾狂走，心下結氣，不能喘息，諸痙，殺精物，久服輕身，通神明延年。","tags":["咳嗽","氣喘上氣","腹痛","腹瀉下利","心悸驚悸","發熱","筋脈拘攣","漏下"]},{"name":"麝香","alias":"","grade":"up","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主辟惡氣．殺鬼精物，溫瘧，蟲毒，癇痓，去三蟲，久服除邪，不夢寤魘寐。","tags":["寒熱往來"]},{"name":"牛黃","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主驚癇寒熱，熱盛狂痓，除邪逐鬼。","tags":["心悸驚悸","寒熱往來"]},{"name":"熊脂","alias":"","grade":"up","qi":"cold","nature":"味甘微寒","toxic":false,"origin":"味甘微寒，主風痺不仁，筋急，五藏腹中積聚，寒熱羸瘦，頭瘍白禿，面皯，久服強志，不飢輕身。","tags":["消化不良","寒熱往來","關節痺痛","筋脈拘攣","癰疽瘡瘍","體虛羸瘦"]},{"name":"白膠","alias":"鹿角膠","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主傷中勞絕，腰痛羸瘦，補中益氣，婦人血閉無子．止痛安胎，久服輕身延年，一名鹿角膠。","tags":["腰膝無力","經閉","產後","體虛羸瘦","氣短乏力"]},{"name":"阿膠","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主心腹內崩，勞極灑灑如瘧狀，腰腹痛，四肢痠疼，女子下血安胎，久服輕身益氣。","tags":["腹痛","寒熱往來","腰膝無力","產後","氣短乏力"]},{"name":"丹雄雞","alias":"","grade":"up","qi":"warm","nature":"味甘微溫","toxic":false,"origin":"味甘微溫，主女人崩中漏下，赤白沃，補虛溫中，止血通神，防毒闢不祥頭，主殺鬼，東門上者尤良。肪主耳聾，腸主遺溺，肶胵裹黃皮，主洩利，尿白主消渴，傷寒寒熱，黑雌雞主風寒溼痺，五緩六急，安胎，翮羽主下血閉，雞子主除熱火瘡癇痙，可作虎魄神物。雞白蠹肥脂。即雞一種。","tags":["腹瀉下利","發熱","惡寒","寒熱往來","消渴","關節痺痛","筋脈拘攣","經閉","漏下","產後","癰疽瘡瘍","體虛羸瘦"]},{"name":"一二○、雁肪","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主風攣拘急，偏枯氣不通利，久服益氣不飢，輕身耐老。即野鴨。","tags":["筋脈拘攣","氣短乏力"]},{"name":"石蜜","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主心腹邪氣，諸驚癇痓，安五藏，諸不足，益氣補中，止痛解毒除眾病，和百藥，久服強志輕身，不飢不老。","tags":["心悸驚悸","氣短乏力"]},{"name":"蜂子，蜂蜜，蜂蠟","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主風頭，除蠱毒，補虛羸傷中，久服令人光澤好顏色不老，大黃蜂子主心腹脹滿痛，輕身益氣，土蜂子主癰腫。","tags":["消化不良","癰疽瘡瘍","體虛羸瘦","氣短乏力"]},{"name":"蜜蠟","alias":"","grade":"up","qi":"warm","nature":"味甘微溫","toxic":false,"origin":"味甘微溫，主下利膿血，補中益氣續絕傷，治金創，益氣不飢耐老，今用之甚稀。","tags":["腹瀉下利","金創跌打","氣短乏力"]},{"name":"牡蠣","alias":"","grade":"up","qi":"neutral","nature":"味鹹平","toxic":false,"origin":"味鹹平，主傷寒寒熱溫瘧，灑灑驚恚，怒氣除拘，緩鼠瘻，女子帶下赤白，久服強骨節,殺邪氣延年。","tags":["惡寒","寒熱往來","關節痺痛","腰膝無力","漏下","癰疽瘡瘍"]},{"name":"龜甲","alias":"","grade":"up","qi":"neutral","nature":"味鹹平","toxic":false,"origin":"味鹹平，主漏下赤白，破症瘕瘧痎，五痔陰蝕，溼痺四肢重弱，小兒囟不合。久服輕身不飢。","tags":["寒熱往來","關節痺痛","漏下","癰疽瘡瘍"]},{"name":"桑蜱蛸","alias":"","grade":"up","qi":"neutral","nature":"味鹹平","toxic":false,"origin":"味鹹平，主傷中，疝瘕陰痿，益精生子，女子血閉，腰痛，通五淋，利小便水道。今名桑螵蛸。","tags":["腰膝無力","經閉","小便不利"]},{"name":"海蛤","alias":"","grade":"up","qi":"neutral","nature":"味苦平","toxic":false,"origin":"味苦平，主咳逆上氣、喘息煩滿，胸痛寒熱。","tags":["咳嗽","氣喘上氣","心神不寧","寒熱往來"]},{"name":"文蛤","alias":"","grade":"up","qi":"neutral","nature":"味—","toxic":false,"origin":"主惡瘡，蝕五痔。","tags":["癰疽瘡瘍"]},{"name":"蠡魚","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主溼痺，面目浮腫，下大水。因過去諸多論述，各自意見不同，故今已無人能識，編者認為應是指鯉魚，因為排列在下一位的藥就是鯉魚膽。本草衍義亦認為是鯉魚。","tags":["關節痺痛","水腫"]},{"name":"鯉魚膽","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主目熱，赤痛，青盲，明目，久服強悍，益志氣．功同青魚膽。","tags":["明目"]},{"name":"藕實莖","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主補中養神，益氣力，除百疾，久服輕身耐老，不飢延年。即蓮子也。","tags":["氣短乏力"]},{"name":"大棗","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主心腹邪氣，安中養脾，助十二經，平胃氣，通九竅，補少氣少津液，身中不足，大驚，四肢重，和百藥，久服輕身長年。","tags":["口乾舌燥","心悸驚悸","體虛羸瘦","氣短乏力"]},{"name":"蒲萄","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主筋骨溼痺：益氣倍力，強志，令人肥健耐飢，忍風寒，久服輕身，不老延年，可作酒。","tags":["惡寒","關節痺痛","氣短乏力"]},{"name":"蓬蘽","alias":"","grade":"up","qi":"neutral","nature":"味酸平，安五臟，益精氣長陰","toxic":false,"origin":"味酸平，安五臟，益精氣長陰，令堅強志，倍力有子，久服輕身不老．今名覆盆子。","tags":["氣短乏力"]},{"name":"雞頭實","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主溼痺，腰脊膝痛，補中，除暴疾，益精氣強志，令耳目聰明，久服輕身，不飢耐老。今之芡實。","tags":["關節痺痛","腰膝無力","氣短乏力"]},{"name":"胡麻","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主傷中虛羸，補五內，益氣力，長肌肉，填髓腦，久服輕身不老。","tags":["氣短乏力"]},{"name":"麻蕡","alias":"","grade":"up","qi":"neutral","nature":"味辛平","toxic":false,"origin":"味辛平，主五勞七傷，利五臟，下血寒氣，多食令人見鬼狂走，久服通神明輕身。今名麻勃(花粉)，火麻仁（果仁）。","tags":["體虛羸瘦"]},{"name":"冬葵子","alias":"","grade":"up","qi":"cold","nature":"味甘寒","toxic":false,"origin":"味甘寒，主五臟六腑，寒熱羸瘦。五癃，利小便，久服堅骨，長肌肉，輕身延年。","tags":["寒熱往來","小便不利","體虛羸瘦"]},{"name":"莧實","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主大水。身面四肢浮腫，下水殺蟲毒，咳逆上氣及食諸果，病在胸腹中，皆吐下之。即甜瓜之蒂也。","tags":["咳嗽","氣喘上氣","水腫"]},{"name":"白瓜子","alias":"","grade":"up","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主令人悅澤好顏色，益氣不飢，久服輕身耐老。","tags":["氣短乏力"]},{"name":"苦菜","alias":"","grade":"up","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主五臟邪氣，厭谷胃痺，久服安心益氣，聰察少臥，輕身耐老。","tags":["關節痺痛","氣短乏力"]},{"name":"雄黃","alias":"","grade":"mid","qi":"cold","nature":"味苦平寒","toxic":false,"origin":"味苦平寒、主寒熱鼠瘻，惡創疽痔死肌，殺精惡物鬼邪氣，百蟲毒，勝五兵，煉食之，輕身神仙。","tags":["寒熱往來","癰疽瘡瘍"]},{"name":"石硫黃","alias":"","grade":"mid","qi":"warm","nature":"味酸溫","toxic":false,"origin":"味酸溫，主婦人陰蝕，疽痔惡血，堅筋骨，除頭禿，能化金銀銅鐵奇物。","tags":["腰膝無力","癰疽瘡瘍"]},{"name":"雌黃","alias":"","grade":"mid","qi":"neutral","nature":"味辛平","toxic":false,"origin":"味辛平，主惡創頭禿痂疥，防毒蟲蝨，身癢邪氣，諸毒煉之，久服輕身，增年不老。","tags":["癰疽瘡瘍"]},{"name":"水銀","alias":"","grade":"mid","qi":"cold","nature":"味辛寒","toxic":false,"origin":"味辛寒，主疥瘻痂傷白禿，殺皮膚中蝨，墮胎，除熱，殺金銀銅錫毒，鎔化還復為丹，久服神仙不死。","tags":["發熱","產後","癰疽瘡瘍"]},{"name":"石膏","alias":"寒水石","grade":"mid","qi":"cold","nature":"味辛微寒","toxic":false,"origin":"味辛微寒，主中風寒熱，心下逆氣，驚喘口乾，舌焦不能息，腹中墜痛，除邪鬼，產乳金創，又名寒水石。","tags":["氣喘上氣","口乾舌燥","惡寒","寒熱往來","產後","金創跌打"]},{"name":"慈石","alias":"","grade":"mid","qi":"cold","nature":"味辛寒","toxic":false,"origin":"味辛寒，主周痺，風溼肢節中痛不可持物，洗洗，酸消，除大熱，煩滿及耳聾，今名磁石。","tags":["心神不寧","發熱","關節痺痛"]},{"name":"凝水石","alias":"寒水石","grade":"mid","qi":"cold","nature":"味辛寒","toxic":false,"origin":"味辛寒，主身熱腹中積聚邪氣，皮中如火燒，煩滿水飲之，久服不飢，又名寒水石。","tags":["消化不良","心神不寧","發熱"]},{"name":"陽起石","alias":"","grade":"mid","qi":"warm","nature":"味鹹微溫","toxic":false,"origin":"味鹹微溫，主崩中漏下，破子臧中血，症瘕結氣，寒熱腹痛，無子，陰痿不起，補不足。","tags":["腹痛","寒熱往來","腰膝無力","漏下","體虛羸瘦"]},{"name":"孔公孽","alias":"","grade":"mid","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主傷食不化，邪結氣，惡創疽瘻痔，利九竅，下乳汁。","tags":["產後","癰疽瘡瘍"]},{"name":"殷孽","alias":"","grade":"mid","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫主爛傷瘀血洩利寒熱鼠瘻症瘕結氣，今少用。","tags":["腹瀉下利","寒熱往來","經閉","癰疽瘡瘍"]},{"name":"鐵精","alias":"","grade":"mid","qi":"neutral","nature":"味平","toxic":false,"origin":"平主明目，化銅鐵落，味辛平，主風熱，惡創，瘍疽創痂，疥氣在皮膚中，鐵主堅肌耐痛。","tags":["癰疽瘡瘍","明目"]},{"name":"理石","alias":"","grade":"mid","qi":"cold","nature":"味辛寒","toxic":false,"origin":"味辛寒，主身熱利胃，解煩益精，明目，破積聚，去三蟲。","tags":["消化不良","發熱","明目"]},{"name":"長石","alias":"","grade":"mid","qi":"cold","nature":"味辛寒","toxic":false,"origin":"味辛寒，主身熱，四肢寒厥，利小便，通血脈明目去翳眇，下三蟲，殺蠱毒久服不飢。","tags":["發熱","小便不利","明目"]},{"name":"膚青","alias":"","grade":"mid","qi":"neutral","nature":"味辛平","toxic":false,"origin":"味辛平，主蟲毒及蛇，菜肉諸毒，惡創。","tags":["癰疽瘡瘍"]},{"name":"乾薑","alias":"","grade":"mid","qi":"warm","nature":"味辛溫","toxic":false,"origin":"味辛溫，主胸滿咳逆上氣，溫中止血，珠汗，逐風溼痺，腸澼下利，生者尤良，久服去臭氣通神明。","tags":["咳嗽","氣喘上氣","腹瀉下利","關節痺痛"],"note":"除寒散結要藥，溫中逐寒、回陽通脈，治四肢逆冷、中寒霍亂、寒瀉腹痛；本經謂「生者尤良」，常配附子甘草回陽。慎用：性大熱，陰虛內熱、血熱妄行者忌。"},{"name":"枲耳實","alias":"","grade":"mid","qi":"warm","nature":"味甘溫","toxic":false,"origin":"味甘溫，主風頭寒痛，風溼周痺，四肢拘攣痛，惡肉死肌，久服益氣，耳目聰明，強志輕身。","tags":["關節痺痛","筋脈拘攣","氣短乏力"]},{"name":"葛根","alias":"","grade":"mid","qi":"neutral","nature":"味甘平","toxic":false,"origin":"味甘平，主消渴，身大熱，嘔吐，諸痺，起陰氣，解諸毒。葛谷，主下利，十歲以上。","tags":["腹瀉下利","嘔吐","發熱","消渴","關節痺痛"]},{"name":"瓜簍根","alias":"","grade":"mid","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主消渴身熱，煩滿大熱，補虛安中，續絕傷。今名天花粉。","tags":["心神不寧","發熱","消渴","體虛羸瘦"]},{"name":"苦參","alias":"","grade":"mid","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主心腹結氣，症瘕積聚，黃疸，溺有餘溼，逐水，除癰腫，補中，明目，止淚。","tags":["消化不良","水腫","癰疽瘡瘍","氣短乏力","明目"]},{"name":"目，止淚。","alias":"","grade":"mid","qi":"cold","nature":"味苦寒","toxic":false,"origin":"味苦寒，主心腹結氣，症瘕積聚，黃疸，溺有餘瀝，逐水，除癰腫，補中，明目，止淚。","tags":["消化不良","水腫","癰疽瘡瘍","氣短乏力","明目"]},{"name":"當歸","alias":"幹歸","grade":"mid","qi":"warm","nature":"味甘，溫，無毒","toxic":false,"origin":"味甘，溫，無毒。治咳逆上氣，溫瘧，寒熱灑灑在皮膚中。婦人漏下，絕子。諸惡瘡瘍，金瘡。煮飲之。一名幹歸。","tags":["咳嗽","氣喘上氣","寒熱往來","漏下","產後","癰疽瘡瘍","金創跌打"],"note":"補血活血的調經要藥，治血虛血濁、痺痛、瘡瘍，能破惡血、生新血。歸頭偏生血、歸尾偏行血，性溫潤可去寒結、潤燥。用量約二至五錢。慎用：性滑潤，泄瀉、脾胃虛弱者慎用，多需他藥相佐。"},{"name":"麻黃","alias":"龍沙","grade":"mid","qi":"warm","nature":"味甘，溫，無毒","toxic":false,"origin":"味甘，溫，無毒。治中風，傷寒，頭痛。溫瘧，發表出汗，去邪熱氣，止咳逆上氣，除寒熱，破症堅積聚。一名龍沙。","tags":["咳嗽","氣喘上氣","消化不良","發熱","惡寒","寒熱往來"],"note":"發汗第一要藥，退熱、平喘、利水皆出於「解散」之功。風寒初襲肌表致頭痛項強惡寒，發汗則諸症自除；肺受風寒咳逆，藉發汗利水使痰水下行。配桂枝散營分寒邪，配石膏（麻杏甘石）洩衛分風熱。用量約五分至一錢，大劑三錢。要點：欲發汗須去根與節（根節反能止汗）。慎用：平素陽虛表不固、諸虛有汗、肺虛痰嗽、氣虛喘者均忌。"},{"name":"通草","alias":"附支、白通草","grade":"mid","qi":"neutral","nature":"味辛，平，無毒","toxic":false,"origin":"味辛，平，無毒。主去惡蟲，除脾胃寒熱，通利九竅、血脈、關節，令人不忘。一名附支。又名白通草。","tags":["健忘","寒熱往來","關節痺痛"]},{"name":"芍藥","alias":"白木","grade":"mid","qi":"warm","nature":"味苦，平，有小毒","toxic":true,"origin":"味苦，平，有小毒。治邪氣腹痛，除血痺，破堅積，寒熱，疝瘕，止痛，利小便，益氣。一名白木。","tags":["腹痛","寒熱往來","關節痺痛","經閉","小便不利","氣短乏力"]},{"name":"蠡實","alias":"劇草、三堅、豕首、馬藺子","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治皮膚寒熱，胃中熱氣。風寒溼痺。堅筋骨，令人嗜食。久服輕身。花、葉，去白蟲，喉痺。一名劇草。一名三堅。一名豕首。又名馬藺子。","tags":["喉嚨痛","消化不良","發熱","惡寒","寒熱往來","關節痺痛","腰膝無力"]},{"name":"瞿麥","alias":"巨句麥","grade":"mid","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治關格，諸癃結，小便不通。出刺，決癰腫，去翳，破胎墮子，下閉血。一名巨句麥。","tags":["小便不利","癰疽瘡瘍"]},{"name":"玄參","alias":"重臺、黑參","grade":"mid","qi":"warm","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治腹中寒熱積聚，女子產乳餘疾。補腎氣，令人目明。一名重臺。又名黑參，元參。","tags":["消化不良","寒熱往來","產後"]},{"name":"秦艽","alias":"秦瓜","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治寒熱邪氣，寒溼風痺，肢節痛。下水，利小便。一名秦瓜。","tags":["寒熱往來","關節痺痛","水腫","小便不利"]},{"name":"一七○、百合","alias":"","grade":"mid","qi":"neutral","nature":"味甘，平，無毒","toxic":false,"origin":"味甘，平，無毒。治邪氣腹脹，心痛，利大小便。補中益氣。生山谷。","tags":["小便不利","氣短乏力"]},{"name":"知母","alias":"蚳母、連母、野蓼、地參、水參、水浚、貨母、蝭母","grade":"mid","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治消渴，熱中，除邪氣。肢體浮腫。下水，補不足。益氣。一名蚳母。一名連母。一名野蓼，一名地參。一名水參。一名水浚。一名貨母。一名蝭母。","tags":["發熱","消渴","水腫","體虛羸瘦","氣短乏力"]},{"name":"貝母","alias":"空草","grade":"mid","qi":"warm","nature":"味辛，平，無毒","toxic":false,"origin":"味辛，平，無毒。治傷寒煩熱，淋瀝邪氣，疝瘕。喉痺，乳難，金瘡，風痙。一名空草。","tags":["喉嚨痛","發熱","惡寒","關節痺痛","筋脈拘攣","小便不利","癰疽瘡瘍","金創跌打"]},{"name":"白芷","alias":"芳香、虈","grade":"mid","qi":"warm","nature":"味辛，溫，無毒","toxic":false,"origin":"味辛，溫，無毒。治女人漏下赤白、血閉、陰腫、寒熱、風頭侵目淚出，長肌膚。潤澤。可作面脂。一名芳香。一名虈。","tags":["寒熱往來","經閉","漏下","明目"]},{"name":"淫羊藿","alias":"剛前","grade":"mid","qi":"cold","nature":"味辛，寒，無毒","toxic":false,"origin":"味辛，寒，無毒。治陰痿，絕傷，莖中痛，利小便，益氣力，強志。一名剛前。","tags":["腰膝無力","小便不利","氣短乏力"]},{"name":"黃芩","alias":"腐腸","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治諸熱，黃疸，腸澼，洩利，逐水，下血閉。惡瘡，疽蝕，火瘍。一名腐腸。","tags":["腹瀉下利","發熱","經閉","水腫","癰疽瘡瘍"],"note":"清熱要藥，善清心肺與大小腸諸經之熱、肝膽之火，治黃疸、濕熱下利，女科可養陰安胎。用量約錢半至三錢。慎用：過服損胃，血虛、中寒者忌。"},{"name":"狗脊","alias":"百枝","grade":"mid","qi":"cold","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治腰背強。關機緩急，周痺，寒溼膝痛。頗利老人。一名百枝。","tags":["關節痺痛","腰膝無力"]},{"name":"石龍芮","alias":"魯果能、地椹","grade":"mid","qi":"cold","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治風寒溼痺，心腹邪氣，利關節，止煩滿。久服輕身、明目、不老。一名魯果能。一名地椹。","tags":["心神不寧","惡寒","關節痺痛","明目"]},{"name":"茅根","alias":"蘭根、茹根","grade":"mid","qi":"warm","nature":"味甘，寒，無毒","toxic":false,"origin":"味甘，寒，無毒。治勞傷、虛羸，補中益氣，除瘀血、血閉、寒熱，利小便。其苗，主下水。一名蘭根。一名茹根。","tags":["寒熱往來","經閉","水腫","小便不利","體虛羸瘦","氣短乏力"]},{"name":"紫苑","alias":"青菀","grade":"mid","qi":"warm","nature":"味苦，溫，無毒","toxic":false,"origin":"味苦，溫，無毒。治咳逆上氣，胸中寒熱結氣，去蠱毒，痿厥，安五臟．一名青菀。","tags":["咳嗽","氣喘上氣","寒熱往來","腰膝無力"]},{"name":"一八○、紫草","alias":"紫丹、紫芙","grade":"mid","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治心腹邪氣，五疸，補中益氣，利九竅，通水道。一名紫丹。一名紫芙。","tags":["小便不利","氣短乏力"]},{"name":"敗醬","alias":"鹿腸．味苦","grade":"mid","qi":"warm","nature":"味一名鹿腸．味苦，平，無毒","toxic":false,"origin":"一名鹿腸．味苦，平，無毒。治暴熱，火瘡赤氣，疥瘙，疽，痔，馬鞍熱氣。","tags":["發熱","癰疽瘡瘍"]},{"name":"白鮮皮","alias":"","grade":"mid","qi":"cold","nature":"味苦寒，無毒","toxic":false,"origin":"味苦寒，無毒，治頭風，黃疸，咳逆淋漓，女子陰中腫痛。生川穀。","tags":["咳嗽"]},{"name":"酸漿","alias":"醋漿、洛神珠","grade":"mid","qi":"warm","nature":"味酸，平，無毒","toxic":false,"origin":"味酸，平，無毒。治熱，煩滿，定志，益氣，利水道。產難，吞其實立產。生川澤及人家田園中，一名醋漿。又名洛神珠。燈籠草。","tags":["心神不寧","小便不利","氣短乏力"]},{"name":"紫參","alias":"牡蒙","grade":"mid","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治心腹積聚，寒熱邪氣。通九竅，利大小便。治牛病。生山谷。一名牡蒙。","tags":["消化不良","寒熱往來","小便不利"]},{"name":"槀本","alias":"地新","grade":"mid","qi":"warm","nature":"味一名地新。味辛，溫，無毒","toxic":false,"origin":"一名地新。味辛，溫，無毒。治婦人疝瘕，陰中寒腫痛，腹中急，除風頭痛，長肌膚，悅顏色。生山谷。名鬼卿。","tags":[]},{"name":"石葦","alias":"","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治勞熱邪氣，五癃，閉不通，利小便水道。生山谷石上。","tags":["小便不利"]},{"name":"萆薢","alias":"","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治腰背痛，強骨節，風寒溼周痺，惡瘡不瘳，熱氣。生山谷。","tags":["發熱","惡寒","關節痺痛","腰膝無力","癰疽瘡瘍"]},{"name":"白薇","alias":"","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治暴中風，身熱，肢滿，忽忽不知人。狂惑，邪氣，寒熱，痠疼，溫瘧灑灑、發作有時。生平原、川穀。","tags":["發熱","寒熱往來"]},{"name":"水萍","alias":"水花或浮萍","grade":"mid","qi":"warm","nature":"味辛，寒，無毒．","toxic":false,"origin":"味辛，寒，無毒．治暴熱身癢，下水氣，勝酒，長鬚發，止消渴。久服輕身。生池澤水上．一名水花或浮萍。","tags":["消渴","水腫"]},{"name":"一九○、王瓜","alias":"土瓜","grade":"mid","qi":"warm","nature":"味苦，寒，無毒．","toxic":false,"origin":"味苦，寒，無毒．治消渴，內痺，瘀血，月閉，寒熱，痠疼。益氣，愈聾。生平澤田野及人家垣牆間．一名土瓜。","tags":["寒熱往來","消渴","關節痺痛","經閉","氣短乏力"]},{"name":"地榆","alias":"","grade":"mid","qi":"cold","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治婦人乳痙痛、七傷、帶下十二病，止痛，除惡肉，止汗氣。消酒，明目，治金瘡。生山谷。","tags":["筋脈拘攣","漏下","癰疽瘡瘍","金創跌打","體虛羸瘦","明目"]},{"name":"海藻","alias":"落首","grade":"mid","qi":"cold","nature":"味苦，寒，無毒．","toxic":false,"origin":"味苦，寒，無毒．治癭瘤氣，頸下核，破散結氣，癰腫，症瘕，堅氣，腹中上下鳴，下十二水腫。生東海池澤。一名落首。","tags":["水腫","癰疽瘡瘍"]},{"name":"澤蘭","alias":"龍棗、虎蘭","grade":"mid","qi":"warm","nature":"味一名龍棗。味苦，微溫，無毒","toxic":false,"origin":"一名龍棗。味苦，微溫，無毒。治乳婦衄血，中風餘疾，大腹水腫，身面四肢浮腫，骨節中水，金瘡，癰腫瘡膿。生諸大澤旁。一名虎蘭。","tags":["關節痺痛","水腫","癰疽瘡瘍","金創跌打"]},{"name":"防己","alias":"解離","grade":"mid","qi":"warm","nature":"味辛，平，無毒．","toxic":false,"origin":"味辛，平，無毒．治風寒，溫瘧，熱氣，諸癇，除邪，利大小便，通腠理，利九竅。生川穀。一名解離。","tags":["發熱","惡寒","寒熱往來","小便不利"]},{"name":"款冬花","alias":"顆東、虎鬚、菟奚、橐吾","grade":"mid","qi":"warm","nature":"味辛","toxic":false,"origin":"一名顆東。一名虎鬚。一名菟奚。味辛，溫，無毒。治咳逆上氣，善喘，喉痺，諸驚癇，寒熱邪氣。生山谷及水傍，一名橐吾。","tags":["咳嗽","氣喘上氣","喉嚨痛","心悸驚悸","寒熱往來","關節痺痛"]},{"name":"牡丹","alias":"鼠姑、鹿韭","grade":"mid","qi":"warm","nature":"味一名鼠姑。味辛，寒，無毒","toxic":false,"origin":"一名鼠姑。味辛，寒，無毒。治寒熱，中風，瘛瘲，痙，驚癇，邪氣，除症堅，瘀血留舍腸胃，安五臟，療癰瘡。生山谷，一名鹿韭，今名丹皮。","tags":["心悸驚悸","寒熱往來","筋脈拘攣","經閉","癰疽瘡瘍"]},{"name":"馬先蒿","alias":"馬屎蒿","grade":"mid","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治寒熱，鬼疰，中風，溼痺；女子帶下病，無子。生川澤，一名馬屎蒿。","tags":["寒熱往來","關節痺痛","漏下"]},{"name":"積雪草","alias":"","grade":"mid","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治大熱，惡瘡，癰疽，浸淫，赤熛，皮膚赤，身熱。生川穀。","tags":["發熱","癰疽瘡瘍"]},{"name":"女菀","alias":"","grade":"mid","qi":"cold","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治五臟邪氣，寒溼痺，四肢疼酸，膝冷痛。生川穀及城郭垣下。吳名白功草。楚名王孫，齊名長孫。二○一、蜀羊泉","tags":["關節痺痛","腰膝無力"]},{"name":"二○一、蜀羊泉","alias":"羊泉","grade":"mid","qi":"warm","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治頭禿，惡瘡，熱氣，疥瘙，痂廯蟲，齲齒。生川穀，又名羊泉。全草可用。","tags":["發熱","癰疽瘡瘍"]},{"name":"二○二、爵床","alias":"香蘇","grade":"mid","qi":"warm","nature":"味鹹，寒，無毒","toxic":false,"origin":"味鹹，寒，無毒。治腰脊病不得著床，俛仰艱難。除熱，可做浴湯。生川穀及田野。又名香蘇。","tags":["發熱","腰膝無力"]},{"name":"二○三、假蘇","alias":"鼠蓂、荊芥","grade":"mid","qi":"warm","nature":"味辛，溫，無毒","toxic":false,"origin":"味辛，溫，無毒。治寒熱，鼠，瘰癧生瘡，破結聚氣，下瘀血，除溼痺。生川澤。一名鼠蓂。又名荊芥。","tags":["寒熱往來","關節痺痛","經閉","癰疽瘡瘍"]},{"name":"二○四、翹根","alias":"","grade":"mid","qi":"warm","nature":"味甘，寒，有小毒","toxic":true,"origin":"味甘，寒，有小毒。治下熱氣，益陰精，令人面悅好，明目。久服輕身，耐老。","tags":["發熱","明目"]},{"name":"二○五、桑根白皮","alias":"","grade":"mid","qi":"cold","nature":"味甘，寒，無毒","toxic":false,"origin":"味甘，寒，無毒。治傷中，五勞，六極，羸瘦，崩中，脈絕，補虛益氣。葉，主除寒熱，出汗。桑耳，平。黑者。治女子漏下赤白汁，血病，症瘕積聚，陰痛，陰陽寒熱，無子。（王不留行散）","tags":["消化不良","寒熱往來","漏下","體虛羸瘦","氣短乏力"]},{"name":"二○六、竹葉","alias":"","grade":"mid","qi":"neutral","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治咳逆上氣，溢筋急，惡瘍，殺小蟲。根，作湯，益氣，止渴，補虛，下氣。汁，治風痙。實，通神明，輕身，益氣。","tags":["咳嗽","氣喘上氣","口乾舌燥","筋脈拘攣","癰疽瘡瘍","體虛羸瘦","氣短乏力"]},{"name":"二○七、吳茱萸","alias":"藙","grade":"mid","qi":"warm","nature":"味辛，溫，有小毒","toxic":true,"origin":"味辛，溫，有小毒。主溫中，下氣，止痛，咳逆，寒熱，除溼，血痺，逐風邪，開腠理。根，溫，殺三蟲。久服輕身。生川穀。一名藙。","tags":["咳嗽","寒熱往來","關節痺痛","經閉"]},{"name":"梔子","alias":"木丹","grade":"mid","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治五內邪氣，胃中熱氣，面赤，酒皰皶鼻，白癩，赤癩，瘡瘍。生川穀。一名木丹。","tags":["消化不良","發熱","癰疽瘡瘍"]},{"name":"蕪荑","alias":"蕪菇","grade":"mid","qi":"neutral","nature":"味辛，平，無毒","toxic":false,"origin":"味辛，平，無毒。治五內邪氣，散皮膚骨節中淫淫行毒，去三蟲，化食，逐寸白，散腹中嗢嗢喘息。生川穀，一名蕪菇。二一○、枳實","tags":["氣喘上氣","消化不良","關節痺痛"]},{"name":"厚朴","alias":"","grade":"mid","qi":"warm","nature":"味苦，溫，無毒","toxic":false,"origin":"味苦，溫，無毒。治中風，傷寒，頭痛，寒熱，驚悸氣，血痺，死肌，去三蟲。","tags":["心悸驚悸","惡寒","寒熱往來","關節痺痛","經閉"]},{"name":"秦皮","alias":"","grade":"mid","qi":"warm","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治風寒溼痺，灑灑寒氣，除熱，目中青翳，白膜。久服頭不白，輕身。生川穀。","tags":["發熱","惡寒","關節痺痛"]},{"name":"秦椒","alias":"","grade":"mid","qi":"warm","nature":"味辛，溫，有毒","toxic":true,"origin":"味辛，溫，有毒。治風邪氣，溫中，除寒痺，堅齒，長髮，明目。久服輕身，好顏色，耐老，增年，通神。生川穀。","tags":["關節痺痛","明目"]},{"name":"山茱萸","alias":"","grade":"mid","qi":"warm","nature":"味酸，平，無毒","toxic":false,"origin":"味酸，平，無毒。治心下邪氣，寒熱，溫中，逐寒溼痺，去三蟲，久服輕身。","tags":["寒熱往來","關節痺痛"]},{"name":"紫葳","alias":"芺華、陵苕","grade":"mid","qi":"warm","nature":"味酸，微寒，無毒","toxic":false,"origin":"味酸，微寒，無毒。治婦人產乳餘疾，崩中，症瘕，血閉，寒熱，羸瘦，養胎。生西海川穀及山陽。一名芺華，一名陵苕。","tags":["寒熱往來","經閉","漏下","產後","體虛羸瘦"]},{"name":"豬苓","alias":"猳豬屎","grade":"mid","qi":"neutral","nature":"味甘，平，無毒","toxic":false,"origin":"味甘，平，無毒。治 痎瘧，解毒，蠱疰不祥。利水道。久服輕身，耐老。生山谷。一名猳豬屎。","tags":["寒熱往來","小便不利"]},{"name":"白棘","alias":"棘針","grade":"mid","qi":"cold","nature":"味辛，寒，無毒","toxic":false,"origin":"味辛，寒，無毒。治心腹痛，癰腫潰膿，止痛。生川穀。一名棘針","tags":["腹痛","癰疽瘡瘍"]},{"name":"龍眼","alias":"益智","grade":"mid","qi":"neutral","nature":"味甘，平，無毒","toxic":false,"origin":"味甘，平，無毒。治五臟邪氣，安志，厭食。久服強魂魄，聰明，輕身，不老，通神明。生南海山谷。一名益智。","tags":["心神不寧","健忘"]},{"name":"松蘿","alias":"女蘿、菘蘿","grade":"mid","qi":"cold","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒，治嗔怒，邪氣，止虛汗，頭風，女子陰寒腫痛。生川穀松樹上。一名女蘿。一名菘蘿。","tags":[]},{"name":"衛矛","alias":"鬼箭、神箭","grade":"mid","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治女子崩中下血，腹滿，汗出，除邪，殺鬼毒，蠱疰，生山谷。一名鬼箭。又名神箭。","tags":["消化不良","漏下"]},{"name":"合歡","alias":"蠲忿、夜合","grade":"mid","qi":"neutral","nature":"味甘，平，無毒","toxic":false,"origin":"味甘，平，無毒。主安五臟，和心志，令人歡樂無憂。久服輕身，明目，得所欲。生山谷。一名蠲忿，一名夜合。","tags":["明目"]},{"name":"白馬莖","alias":"","grade":"mid","qi":"neutral","nature":"味鹹，平，無毒","toxic":false,"origin":"味鹹，平，無毒，治傷中，脈絕，陰不起，強志，益氣，長肌肉，肥健，生子。眼，平。治驚癇，腹滿，瘧疾。懸蹄，平。治驚邪，瘛瘲，乳難，辟惡氣，鬼毒，蠱疰，不祥。生平澤。","tags":["消化不良","心悸驚悸","寒熱往來","氣短乏力"]},{"name":"鹿茸","alias":"","grade":"mid","qi":"warm","nature":"味甘，溫，無毒","toxic":false,"origin":"味甘，溫，無毒。治漏下，惡血，寒熱，驚癇，益氣，強志，生齒，不老。角，溫，無毒。治惡瘡，癰腫，逐邪惡氣，留血在陰中。","tags":["心悸驚悸","寒熱往來","漏下","癰疽瘡瘍","氣短乏力"]},{"name":"牛角鰓","alias":"","grade":"mid","qi":"warm","nature":"味牛黃味苦，平，有小毒","toxic":false,"origin":"牛黃味苦，平，有小毒。治驚癇，寒熱，熱盛，狂，痙，除邪，逐鬼。生平澤。牛角鰓，溫，無毒。下閉血，瘀血疼痛，女人帶下血。髓，補中，填骨髓，久服增年。膽，治驚，寒熱，可丸藥。","tags":["心悸驚悸","寒熱往來","筋脈拘攣","腰膝無力","經閉","漏下","氣短乏力"]},{"name":"羖羊角","alias":"","grade":"mid","qi":"warm","nature":"味鹹，溫，無毒","toxic":false,"origin":"味鹹，溫，無毒，治青盲，明目，殺疥蟲，止寒洩，辟惡鬼，虎，狼，止驚悸。久服安心，益氣，輕身。生川穀。","tags":["心悸驚悸","癰疽瘡瘍","氣短乏力","明目"]},{"name":"牡狗陰莖","alias":"狗精","grade":"mid","qi":"warm","nature":"味鹹，平，無毒","toxic":false,"origin":"味鹹，平，無毒。治傷中，陰痿不起，令強熱大，生子，除女子帶下十二疾。膽，平。主明目。一名狗精。","tags":["腰膝無力","漏下","明目"]},{"name":"羚羊角","alias":"","grade":"mid","qi":"cold","nature":"味鹹，寒，無毒","toxic":false,"origin":"味鹹，寒，無毒。主明目，益氣，起陰，去惡血，注下，闢蠱毒，惡鬼，不祥，安心氣，常不魘寐。外服強筋骨，輕身。生川穀。","tags":["氣短乏力","明目"]},{"name":"犀角","alias":"","grade":"mid","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治百毒，蠱疰，邪鬼，瘴氣，殺鉤吻，鴆羽，蛇毒，除邪，不迷惑，魘寐，外服輕身。生山谷。","tags":[]},{"name":"燕屎","alias":"","grade":"mid","qi":"neutral","nature":"味辛，平，有毒","toxic":true,"origin":"味辛，平，有毒。治蠱毒，鬼疰，逐不祥邪氣，破五癃，利小便。生高山平谷。","tags":["小便不利"]},{"name":"天鼠屎","alias":"","grade":"mid","qi":"warm","nature":"味辛，寒，無毒","toxic":false,"origin":"味辛，寒，無毒。治面癰腫，皮膚灑灑時痛，腹中血氣，破寒熱積聚，除驚悸。","tags":["消化不良","心悸驚悸","寒熱往來","經閉","癰疽瘡瘍"]},{"name":"蝟皮","alias":"","grade":"mid","qi":"neutral","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治五痔，陰蝕，下血赤白，五色血汁不止，陰腫痛引腰背。酒者殺之。生川穀、田野。","tags":["腰膝無力","漏下","癰疽瘡瘍"]},{"name":"露蜂房","alias":"蜂腸","grade":"mid","qi":"warm","nature":"味苦，平，有毒","toxic":true,"origin":"味苦，平，有毒。治驚癇，瘛瘲，寒熱，邪氣，癲疾，鬼精，蠱毒，腸痔。生山谷。一名蜂腸。","tags":["心悸驚悸","寒熱往來","癰疽瘡瘍"]},{"name":"鱉甲","alias":"","grade":"mid","qi":"warm","nature":"味鹹，平，無毒","toxic":false,"origin":"味鹹，平，無毒。治心腹症瘕堅積，寒熱，去痞，息肉，陰蝕，痔，惡肉。生池澤。","tags":["消化不良","寒熱往來","癰疽瘡瘍"]},{"name":"蟹","alias":"","grade":"mid","qi":"warm","nature":"味鹹，寒，有毒","toxic":true,"origin":"味鹹，寒，有毒。治胸中邪氣，熱結痛，喎僻，面腫，敗漆。燒之致鼠。生池澤諸水中。","tags":[]},{"name":"蚱蟬","alias":"","grade":"mid","qi":"warm","nature":"味鹹，寒，無毒","toxic":false,"origin":"味鹹，寒，無毒。治小兒驚癇，夜啼，癲病，寒熱。生楊柳上。","tags":["心悸驚悸","寒熱往來"]},{"name":"蠐螬","alias":"蟦蠐","grade":"mid","qi":"warm","nature":"味鹹，微溫，有毒","toxic":true,"origin":"味鹹，微溫，有毒。治惡血，血瘀，痺氣，破折，血在脅下堅滿痛，月閉，目中淫膚，青翳，白膜。生平澤及人家積糞草中。一名蟦蠐","tags":["關節痺痛","經閉","金創跌打"]},{"name":"烏賊魚骨","alias":"","grade":"mid","qi":"warm","nature":"味鹹，微溫，無毒","toxic":false,"origin":"味鹹，微溫，無毒。治女子漏下赤白經汁，血閉，陰蝕腫痛，寒熱，驚氣，症瘕，無子，生東海、池澤。","tags":["寒熱往來","經閉","漏下"]},{"name":"白殭蠶","alias":"","grade":"mid","qi":"neutral","nature":"味鹹，平，無毒","toxic":false,"origin":"味鹹，平，無毒。治小兒驚，夜啼，去三蟲，滅黑，令人面色好，男子陰易病。","tags":[]},{"name":"鮀魚甲","alias":"","grade":"mid","qi":"warm","nature":"味辛，微溫，有毒","toxic":true,"origin":"味辛，微溫，有毒。治心腹症瘕，伏堅積聚，寒熱，女子崩中下血五色，小腹陰中相引痛，瘡疥死肌。生南海池澤。","tags":["消化不良","寒熱往來","漏下","癰疽瘡瘍"]},{"name":"樗雞","alias":"","grade":"mid","qi":"neutral","nature":"味苦，平，有小毒","toxic":true,"origin":"味苦，平，有小毒。治心腹邪氣，陰痿，益精，強志，生子，好色，補中，輕身。生川穀樗樹上。","tags":["腰膝無力","氣短乏力"]},{"name":"蛞蝓","alias":"陵蠡","grade":"mid","qi":"cold","nature":"味鹹，寒，無毒","toxic":false,"origin":"味鹹，寒，無毒。治賊風喎僻,軼筋及脫肛，驚癇，攣縮。生池澤及陰地、沙石、垣下。一名陵蠡。","tags":["心悸驚悸","筋脈拘攣"]},{"name":"石龍子","alias":"蜥蜴","grade":"mid","qi":"cold","nature":"味鹹，寒，有小毒","toxic":true,"origin":"味鹹，寒，有小毒。治五癃，邪結氣，破石淋，下血，利小便水道。生川穀及山石間。一名蜥蜴。","tags":["小便不利"]},{"name":"木虻","alias":"魂常","grade":"mid","qi":"warm","nature":"味苦，平，有毒","toxic":true,"origin":"味苦，平，有毒。治目赤痛。眥傷，淚出，瘀血，血閉，寒熱，酸痟，無子。生川澤。一名魂常。","tags":["寒熱往來","經閉","明目"]},{"name":"蜚虻","alias":"","grade":"mid","qi":"cold","nature":"味苦，微寒，有毒","toxic":true,"origin":"味苦，微寒，有毒。主逐瘀血，破下血積，堅痞症瘕，寒熱，通利血脈及九竅。","tags":["消化不良","寒熱往來","經閉"]},{"name":"蜚蠊","alias":"","grade":"mid","qi":"warm","nature":"味鹹，寒，有毒","toxic":true,"origin":"味鹹，寒，有毒。治血瘀症堅，寒熱，破積聚，喉咽痺，內寒無子。生川澤及人家屋間。","tags":["喉嚨痛","消化不良","寒熱往來","關節痺痛"]},{"name":"蟅蟲","alias":"地鱉","grade":"mid","qi":"warm","nature":"味鹹，寒，有毒","toxic":true,"origin":"味鹹，寒，有毒。治心腹寒熱灑灑，血積，症瘕，破堅，下血閉，生子大良。生川澤及沙中、人家牆壁下土中溼處。一名地鱉。","tags":["寒熱往來","經閉"]},{"name":"伏翼","alias":"","grade":"mid","qi":"neutral","nature":"味鹹，平，無毒","toxic":false,"origin":"味鹹，平，無毒。治目瞑，明目，夜視有精光。久服令人喜樂、媚好、無憂。","tags":["明目"]},{"name":"梅實","alias":"","grade":"mid","qi":"neutral","nature":"味酸，平，無毒","toxic":false,"origin":"味酸，平，無毒。主下氣，除熱，煩滿，安心，止肢體痛，偏枯不仁，死肌，去青黑痣，惡疾。能益氣，不飢。生川穀。","tags":["心神不寧","發熱","氣短乏力"]},{"name":"二四丸、大豆黃卷","alias":"","grade":"mid","qi":"neutral","nature":"味甘，平，無毒","toxic":false,"origin":"味甘，平，無毒。治溼痺，筋攣，膝痛。生大豆。平。塗癰腫，煮汁飲，殺鬼毒。止痛。赤小豆，平。主下水，排癰腫膿血。生平澤。","tags":["關節痺痛","筋脈拘攣","腰膝無力","水腫","癰疽瘡瘍"]},{"name":"粟米","alias":"","grade":"mid","qi":"cold","nature":"味鹹，微寒，無毒","toxic":false,"origin":"味鹹，微寒，無毒。主養腎氣：去胃中脾中熱，益氣。陳粟，味苦，寒，無毒。主胃熟，消渴，利小便。","tags":["消化不良","消渴","小便不利","氣短乏力"]},{"name":"黍米","alias":"","grade":"mid","qi":"warm","nature":"味甘，溫，無毒","toxic":false,"origin":"味甘，溫，無毒。主益氣補中。多熱，令人煩。丹黍米，味苦，微溫，無毒。主咳逆，霍亂，止洩，除熱，止煩渴。","tags":["咳嗽","口乾舌燥","發熱","氣短乏力"]},{"name":"蓼實","alias":"","grade":"mid","qi":"warm","nature":"味辛，溫，無毒","toxic":false,"origin":"味辛，溫，無毒。主明目，溫中，耐風寒，下水氣，面目浮腫，癰瘍。馬蓼，去腸中蟶蟲，輕身。生川澤。","tags":["惡寒","水腫","癰疽瘡瘍","明目"]},{"name":"蔥實","alias":"","grade":"mid","qi":"warm","nature":"味辛，溫，無毒","toxic":false,"origin":"味辛，溫，無毒。主明目，補中不足。其莖，平，作湯，治傷寒寒熱，出汗，中鳳，面目腫。薤，味辛，溫，無毒。治金瘡瘡敗，輕身，不飢，耐老。生平澤。","tags":["惡寒","寒熱往來","癰疽瘡瘍","金創跌打","氣短乏力","明目"]},{"name":"水蘇","alias":"芥蒩","grade":"mid","qi":"warm","nature":"味辛，微溫，無毒","toxic":false,"origin":"味辛，微溫，無毒。主下氣，殺谷，除飲食，闢口臭，去毒。辟惡氣。久服通神明，輕身，耐老。生池澤。一名芥蒩。叄、下經本經下藥一百二十五種為佐使，主治病以應地，多毒不可久服，欲除寒熱邪氣，破積聚愈疾者，本下經。","tags":["消化不良","寒熱往來"]},{"name":"石灰","alias":"惡灰","grade":"low","qi":"warm","nature":"味辛，溫","toxic":false,"origin":"味辛，溫。治疽，瘍，疥瘙，熱氣，惡瘡，癩疾，死肌，墮眉，殺痔蟲，去黑子、息肉。生川穀。一名惡灰。","tags":["發熱","癰疽瘡瘍"]},{"name":"礜石","alias":"青分石、立制石、固羊石","grade":"low","qi":"warm","nature":"味辛，大熱，有毒","toxic":true,"origin":"味辛，大熱，有毒。治寒熱，鼠瘻，蝕瘡，死肌，風痺，腹中堅癖，邪氣，除熱。生山谷。一名青分石，一名立制石，一名固羊石。","tags":["發熱","寒熱往來","關節痺痛","癰疽瘡瘍"]},{"name":"鉛丹","alias":"","grade":"low","qi":"warm","nature":"味辛，微寒","toxic":false,"origin":"味辛，微寒，治吐逆，胃反，驚癇，癲疾，除熱，下氣，煉化還成九光，久服通神明。生平澤。","tags":["嘔吐","心悸驚悸","發熱"]},{"name":"代赭","alias":"須丸","grade":"low","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治鬼疰，賊風，蠱毒，殺精物惡鬼，腹中毒，邪氣，女子赤沃漏下。生山谷。一名須丸。","tags":["漏下"]},{"name":"滷鹹","alias":"寒石、胡鹽","grade":"low","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治大熱，消渴，狂煩，除邪及吐下蠱毒，柔肌膚。一名寒石。生鹽池。大鹽，一名胡鹽。寒，無毒。治腸胃結熱，令人吐。生池澤。戎鹽。主明目，目痛，益氣，堅肌骨，去毒蠱。生北地。","tags":["發熱","消渴","氣短乏力","明目"]},{"name":"白堊","alias":"","grade":"low","qi":"warm","nature":"味苦，溫，無毒","toxic":false,"origin":"味苦，溫，無毒。治女子寒熱，症瘕，月閉，積聚，陰腫痛，漏下，無子。生山谷。","tags":["消化不良","寒熱往來","經閉","漏下"]},{"name":"冬灰","alias":"藜灰","grade":"low","qi":"warm","nature":"味一名藜灰。味辛，微溫","toxic":false,"origin":"一名藜灰。味辛，微溫。治黑子，去疣息肉，疽蝕，疥瘙。生川澤。","tags":["癰疽瘡瘍"]},{"name":"青琅玕","alias":"石珠","grade":"low","qi":"neutral","nature":"味一名石珠。味辛，平，無毒","toxic":false,"origin":"一名石珠。味辛，平，無毒。治身癢，火瘡，癰傷，白禿，疥瘙，死肌。生平澤。","tags":["癰疽瘡瘍"]},{"name":"附子","alias":"茛","grade":"low","qi":"warm","nature":"味辛，溫，有大毒","toxic":true,"origin":"味辛，溫，有大毒。治風寒，咳逆，邪氣，溫中，金瘡，破症堅，積聚，血瘕，寒溼痿躄，拘攣，膝痛，不能行步。生山谷。一名茛。","tags":["咳嗽","消化不良","惡寒","筋脈拘攣","腰膝無力","經閉","癰疽瘡瘍","金創跌打"],"note":"扶元回陽、補火退寒的要藥，治命門火衰、脾胃虛寒、陽氣暴脫、真寒假熱。倪註關鍵：炮附子能固表虛、去肺家寒，生附子去裡寒，二者截然不同——真陽外越用炮附子救逆，脈細無力、昏迷不識人（裡寒至極）則以生附為主；生附力猛可救急，豆腐／黑豆製者力薄不堪急用。用量約一至三錢，大劑一至二兩。慎用：有大毒，一切陽證、火證、熱證及陰虛內熱者忌，須依證依量。"},{"name":"烏頭","alias":"奚毒、即子、烏喙","grade":"low","qi":"warm","nature":"味辛，溫，有大毒","toxic":true,"origin":"，味辛，溫，有大毒。治中風，惡風灑灑，出汗，除寒溼痺，咳逆上氣，破積聚，寒熱。其汁煎之，名射罔。殺禽獸。生山谷。一名奚毒，一名即子，一名烏喙。","tags":["咳嗽","氣喘上氣","消化不良","寒熱往來","關節痺痛"]},{"name":"天雄","alias":"","grade":"low","qi":"warm","nature":"味辛，溫，有大毒","toxic":true,"origin":"味辛，溫，有大毒。治大風，寒溼痺，歷節痛，拘攣緩急，破積聚、邪氣，金瘡，強筋骨，輕身，健行。生山谷。","tags":["消化不良","關節痺痛","筋脈拘攣","癰疽瘡瘍","金創跌打"]},{"name":"半夏","alias":"地文、水玉","grade":"low","qi":"warm","nature":"味辛，平，有毒","toxic":true,"origin":"味辛，平，有毒。治傷寒，寒熱，心下堅，下氣，喉咽腫痛，頭眩，胸脹，咳逆、腸鳴，止汗。生山谷。一名地文，一名水玉。","tags":["咳嗽","喉嚨痛","腹痛","惡寒","寒熱往來"],"note":"除濕化痰、止嘔止噦、降逆的要藥，和胃健脾、消痞散結。倪註要點：生半夏止嘔力強（重症嘔吐每賴之），須配生薑制其毒，不必過懼——過量令人暫時失音而不致命，含生薑片片刻聲自復。用量約一至三錢。慎用：血證、陰虛血少、津液不足者忌，孕婦禁用，須以薑佐；反烏頭，忌飴糖、海藻、羊血。"},{"name":"虎掌","alias":"虎掌","grade":"low","qi":"warm","nature":"味苦，溫，有大毒","toxic":true,"origin":"味苦，溫，有大毒。治心痛，寒熱，結氣，積聚，伏梁，傷筋，瘻，拘緩，利水道。生山谷。又名虎掌，今名天南星。","tags":["消化不良","寒熱往來","小便不利","癰疽瘡瘍"]},{"name":"鳶尾","alias":"","grade":"low","qi":"neutral","nature":"味苦，平，有毒","toxic":true,"origin":"味苦，平，有毒。治蠱毒，邪氣，鬼疰，諸毒。破症瘕，積聚，去水，下三蟲。","tags":["消化不良"]},{"name":"大黃","alias":"","grade":"low","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。主下瘀血，血閉，寒熱。破症瘕積聚，留飲，宿食，盪滌腸胃，推陳致新，通利水谷，調中化食，安和五臟。生山谷。","tags":["消化不良","寒熱往來","經閉","小便不利"],"note":"瀉實熱、蕩積滯的要藥，下瘀破癥、盪滌腸胃、推陳致新，治血閉熱結、大便燥結、女子經閉。氣烈走而不守（與黃連守而不走相反），下行迅猛；生用攻下力強，酒蒸成熟大黃則質輕味淡，反能上清頭目。用量約五分至三錢。慎用：氣分病、胃寒、血虛、妊娠產後均忌。"},{"name":"葶藶","alias":"","grade":"low","qi":"warm","nature":"味辛，寒，無毒","toxic":false,"origin":"味辛，寒，無毒。治症瘕，積聚，結氣，飲食寒熱，破堅，逐邪，通利水道。","tags":["消化不良","寒熱往來","小便不利"]},{"name":"桔梗","alias":"","grade":"low","qi":"warm","nature":"味辛，微溫有小毒","toxic":true,"origin":"味辛，微溫有小毒。治胸脅痛如刀刺，腹滿，腸鳴幽幽，驚恐悸氣。生山谷。","tags":["腹痛","消化不良","心悸驚悸","心神不寧"]},{"name":"莨菪子","alias":"橫唐","grade":"low","qi":"cold","nature":"味苦，寒，有毒","toxic":true,"origin":"味苦，寒，有毒。治齒痛、出蟲，肉痺拘急。使人健行、見鬼。多食令人狂走。久服輕身、走及奔馬。強志，益力，通神。生海濱、川穀。一名橫唐。","tags":["關節痺痛"]},{"name":"草蒿","alias":"青蒿、方潰","grade":"low","qi":"cold","nature":"味一名青蒿。一名方潰。味苦，寒，無毒","toxic":false,"origin":"一名青蒿。一名方潰。味苦，寒，無毒。治疥瘙痂癢，惡瘡，殺蝨，留熱在骨節間，明目。生川澤。一名青蒿，一名方潰。","tags":["關節痺痛","癰疽瘡瘍","明目"]},{"name":"旋復花","alias":"筋根花、金沸","grade":"low","qi":"warm","nature":"味一名筋根花，一名金沸。味甘，溫，無毒","toxic":false,"origin":"一名筋根花，一名金沸。味甘，溫，無毒。主益氣，去面黑，色媚好。其根，味辛，治腹中寒熱邪氣，利小便。久服不飢，輕身。生平澤。","tags":["寒熱往來","小便不利","氣短乏力"]},{"name":"藜蘆","alias":"蔥苒","grade":"low","qi":"cold","nature":"味一名蔥苒。味辛，寒，有毒","toxic":true,"origin":"一名蔥苒。味辛，寒，有毒。治蠱毒，咳逆，洩利，腸澼，頭瘍，疥瘙，惡瘡，殺諸蟲毒，去死肌。生山谷。","tags":["咳嗽","腹瀉下利","癰疽瘡瘍"]},{"name":"鉤吻","alias":"野葛","grade":"low","qi":"warm","nature":"味一名野葛。味辛，溫，有大毒","toxic":true,"origin":"一名野葛。味辛，溫，有大毒。治金瘡，乳痙，中惡風，咳逆上氣，水腫，殺鬼疰，蠱毒。生山谷。","tags":["咳嗽","氣喘上氣","筋脈拘攣","水腫","癰疽瘡瘍","金創跌打"]},{"name":"射干","alias":"烏扇、烏蒲","grade":"low","qi":"neutral","nature":"味一名烏扇，一名烏蒲。味苦，平，有毒","toxic":true,"origin":"一名烏扇，一名烏蒲。味苦，平，有毒。治咳逆上氣，喉痺，咽痛，不得訊息，散結氣，腹中邪逆，食飲大熱。生川穀田野。","tags":["咳嗽","氣喘上氣","喉嚨痛","發熱","關節痺痛"]},{"name":"蛇含","alias":"蛇銜","grade":"low","qi":"warm","nature":"味一名蛇銜。味苦，微寒，無毒","toxic":false,"origin":"一名蛇銜。味苦，微寒，無毒。治驚癇，寒熱邪氣，除熱，金瘡，疽，痔，鼠瘰，惡瘡，頭瘍。生山谷。","tags":["心悸驚悸","發熱","寒熱往來","癰疽瘡瘍","金創跌打"]},{"name":"二八○、恆山","alias":"玄草","grade":"low","qi":"warm","nature":"味一名玄草。味苦，寒，有毒","toxic":true,"origin":"一名玄草。味苦，寒，有毒。治傷寒寒熱，發溫瘧，鬼毒，胸中痰結，吐逆。","tags":["嘔吐","惡寒","寒熱往來"]},{"name":"蜀漆","alias":"常山","grade":"low","qi":"warm","nature":"味辛，平，有毒","toxic":true,"origin":"味辛，平，有毒。治瘧，及咳逆，寒熱，腹中症堅，痞結，積聚，邪氣，蠱毒。鬼疰。生川穀。又名常山。","tags":["咳嗽","消化不良","寒熱往來"]},{"name":"甘遂","alias":"主田","grade":"low","qi":"cold","nature":"味一名","toxic":true,"origin":"一名主田。味苦，寒，有毒。治大腹疝瘕，腹滿，面目浮腫，留飲，宿食，破症堅積聚，利水谷道。生川穀。","tags":["消化不良","水腫","小便不利"]},{"name":"白斂","alias":"莬核、白草","grade":"low","qi":"warm","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治癰腫，疽，瘡，散結氣，止痛，除熱，目中赤，小兒驚癇，溫瘧，女子陰中腫痛。生山谷。一名莬核，一名白草。","tags":["心悸驚悸","發熱","寒熱往來","癰疽瘡瘍"]},{"name":"青葙子","alias":"草蒿、萎蒿","grade":"low","qi":"warm","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治邪氣，皮膚中熱，風瘙身癢，殺三蟲，子，名草決明，治唇口青，生平谷道旁。一名草蒿，一名萎蒿。","tags":[]},{"name":"雚菌","alias":"雚盧","grade":"low","qi":"warm","nature":"味一名雚盧。味鹹，平，有小毒","toxic":true,"origin":"一名雚盧。味鹹，平，有小毒。治心痛，溫中，去長蟲，白癬，蟯蟲，蛇螫毒，症瘕，諸蟲。生東海池澤及渤海。","tags":["癰疽瘡瘍"]},{"name":"白及","alias":"甘根、連及草","grade":"low","qi":"neutral","nature":"味一名甘根，一名連及草。味苦，平，無毒","toxic":false,"origin":"一名甘根，一名連及草。味苦，平，無毒。治癰腫，惡瘡，敗疽，傷陰，死肌，胃中邪氣，賊風，鬼擊，痱緩不收，生川穀。","tags":["消化不良","癰疽瘡瘍"]},{"name":"大戟","alias":"邛巨","grade":"low","qi":"cold","nature":"味一名邛巨。味苦，寒，有小毒","toxic":true,"origin":"一名邛巨。味苦，寒，有小毒。治蠱毒，十二水，腹滿急痛，積聚，中風，皮膚疼痛，吐逆。","tags":["嘔吐","消化不良"]},{"name":"澤漆","alias":"","grade":"low","qi":"warm","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治皮膚熱，大腹水氣，四肢面目浮腫，丈夫陰氣不足，生川澤。","tags":["水腫"]},{"name":"茵芋","alias":"","grade":"low","qi":"warm","nature":"味苦，溫，有毒","toxic":true,"origin":"味苦，溫，有毒。治五臓邪氣，心腹寒熱，羸瘦，如瘧狀，發作有時，諸關節風溼痺痛，生川穀。","tags":["寒熱往來","關節痺痛","體虛羸瘦"]},{"name":"貫眾","alias":"貫節、貫渠、百頭、虎卷、扁苻","grade":"low","qi":"cold","nature":"味苦","toxic":true,"origin":"一名貫節，一名貫渠，一名百頭，一名虎卷，一名扁苻。味苦，微寒，有毒。治腹中邪熱氣，諸毒，殺三蟲。生山谷。","tags":["發熱"]},{"name":"蕘花","alias":"黃芫花","grade":"low","qi":"warm","nature":"味苦，寒，有毒","toxic":true,"origin":"味苦，寒，有毒。治傷寒，溫瘧，下十二水，破積聚大堅，症瘕，盪滌腸胃中留癖飲食，寒熱邪氣，利水道。生川穀。又名黃芫花。","tags":["消化不良","惡寒","寒熱往來","小便不利"]},{"name":"牙子","alias":"狼牙","grade":"low","qi":"warm","nature":"味一名狼牙。味苦，寒，有毒","toxic":true,"origin":"一名狼牙。味苦，寒，有毒。治邪氣，熱氣，疥瘙，惡瘍，瘡，痔，去白蟲。","tags":["發熱","癰疽瘡瘍"]},{"name":"羊躑躅","alias":"","grade":"low","qi":"warm","nature":"味辛，溫，有大毒","toxic":true,"origin":"味辛，溫，有大毒。治賊風在皮膚中淫淫痛，溫瘧，惡毒，諸痺。生川穀。","tags":["寒熱往來","關節痺痛"]},{"name":"商陸","alias":"䓪根","grade":"low","qi":"neutral","nature":"味辛，平，有毒","toxic":true,"origin":"味辛，平，有毒。治水脹，疝瘕，痺，熨除癰腫，殺鬼精物。生川穀。一名䓪根。","tags":["關節痺痛","水腫","癰疽瘡瘍"]},{"name":"羊蹄","alias":"東方宿、連蟲陸、鬼目","grade":"low","qi":"warm","nature":"味苦、寒、無毒","toxic":false,"origin":"味苦、寒、無毒。治頭禿，疥瘙，除熱，女子陰蝕。生川澤。一名東方宿，一名連蟲陸，一名鬼目。","tags":["發熱","癰疽瘡瘍"]},{"name":"萹蓄","alias":"萹竹","grade":"low","qi":"neutral","nature":"味苦，平，無毒．","toxic":false,"origin":"味苦，平，無毒．治浸淫，疥瘙，疽，痔，殺三蟲。生山谷。一名萹竹。","tags":["癰疽瘡瘍"]},{"name":"狼毒","alias":"續毒","grade":"low","qi":"warm","nature":"味辛，平，有大毒","toxic":true,"origin":"味辛，平，有大毒。治咳逆上氣，破積聚，飲食寒熱，水氣，惡瘡，鼠瘰，疽蝕，鬼精，蠱毒，殺飛鳥走獸。生山谷。一名續毒。","tags":["咳嗽","氣喘上氣","消化不良","寒熱往來","癰疽瘡瘍"]},{"name":"白頭翁","alias":"野丈人、胡王使者．","grade":"low","qi":"warm","nature":"味苦","toxic":true,"origin":"一名野丈人，一名胡王使者．味苦，溫，有毒。治溫瘧，狂易，寒熱，症瘕積聚，癭氣，逐血，止痛，治金瘡。生山谷及田野。","tags":["消化不良","寒熱往來","癰疽瘡瘍","金創跌打"]},{"name":"鬼臼","alias":"爵犀、馬目毒公、九臼","grade":"low","qi":"warm","nature":"味辛，溫，有毒","toxic":true,"origin":"味辛，溫，有毒。主殺蠱毒，鬼疰，精物，辟惡氣不詳，逐邪，解百毒。生山谷。一名爵犀，一名馬目毒公，一名九臼。","tags":[]},{"name":"羊桃","alias":"鬼桃、羊腸","grade":"low","qi":"warm","nature":"味苦，寒，有毒","toxic":true,"origin":"味苦，寒，有毒。治熛熱，身暴赤色，風水，積聚，惡瘍，除小兒熱，生山林川穀及田野。一名鬼桃，一名羊腸。","tags":["消化不良","癰疽瘡瘍"]},{"name":"女青","alias":"雀瓢","grade":"low","qi":"warm","nature":"味辛，平，有毒．","toxic":true,"origin":"味辛，平，有毒．治蠱毒，逐邪惡氣，殺鬼，溫瘧，闢不祥，生山谷。一名雀瓢。","tags":["寒熱往來"]},{"name":"連翹","alias":"異翹、蘭華、折根、軹、三廉","grade":"low","qi":"neutral","nature":"味苦","toxic":false,"origin":"一名異翹，一名蘭華。一名折根，一名軹，一名三廉。味苦，平，無毒。治寒熱，鼠瘻，瘰癧，癰腫。惡瘡，癭瘤，結熱，蠱毒。生山谷。","tags":["寒熱往來","癰疽瘡瘍","金創跌打"]},{"name":"藺茹","alias":"","grade":"low","qi":"cold","nature":"味辛，寒，有小毒","toxic":true,"origin":"味辛，寒，有小毒。主蝕惡肉，敗瘡，死肌，殺疥蟲，排膿、惡血，除大風，熱氣，善忘，不樂。生川穀。","tags":["發熱","癰疽瘡瘍"]},{"name":"烏韭","alias":"","grade":"low","qi":"warm","nature":"味甘，寒，無毒","toxic":false,"origin":"味甘，寒，無毒。治皮膚往來寒熱，利小腸膀胱氣。生山谷石上。","tags":["寒熱往來"]},{"name":"鹿藿","alias":"","grade":"low","qi":"neutral","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治蠱毒，女子腰腹痛，不樂，腸癰，瘰癧，瘍氣。生山谷。","tags":["腹痛","腰膝無力","癰疽瘡瘍"]},{"name":"蚤休","alias":"蚩休","grade":"low","qi":"warm","nature":"味苦，微寒，有毒","toxic":true,"origin":"味苦，微寒，有毒。治驚癇，搖頭。弄舌，熱氣在腹中，癲疾，癰瘡，陰蝕，下三蟲，去蛇毒。生川穀。一名蚩休。","tags":["心悸驚悸","發熱","癰疽瘡瘍"]},{"name":"石長生","alias":"丹草","grade":"low","qi":"warm","nature":"味一名丹草。味鹹，微寒，有毒","toxic":true,"origin":"一名丹草。味鹹，微寒，有毒。治寒熱，惡瘡，大熱，闢鬼氣不祥。生山谷。","tags":["發熱","寒熱往來","癰疽瘡瘍"]},{"name":"陸英","alias":"","grade":"low","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治骨間諸痺，四肢拘攣、疼酸，膝寒痛，陰痿，短氣不足，腳腫。生川穀。","tags":["關節痺痛","筋脈拘攣","腰膝無力","氣短乏力"]},{"name":"蓋草","alias":"","grade":"low","qi":"cold","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治久咳上氣，喘逆，久寒，驚悸，痂疥，白禿，瘍氣，殺皮膚小蟲。生川穀。","tags":["咳嗽","氣喘上氣","心悸驚悸","癰疽瘡瘍"]},{"name":"牛扁","alias":"","grade":"low","qi":"warm","nature":"味苦，微寒，無毒","toxic":false,"origin":"味苦，微寒，無毒。治身皮瘡熱氣，可作浴湯，殺牛蝨、小蟲、又治牛病。生川穀。","tags":["發熱","癰疽瘡瘍"]},{"name":"夏枯草","alias":"夕句、乃東","grade":"low","qi":"warm","nature":"味苦，辛，寒，無毒","toxic":false,"origin":"味苦，辛，寒，無毒。治寒熱瘰，鼠瘻，頭瘡，破症，散癭結氣，腳腫，溼痺，輕身。生川穀。一名夕句，一名乃東。","tags":["寒熱往來","關節痺痛","癰疽瘡瘍"]},{"name":"芫花","alias":"去水","grade":"low","qi":"warm","nature":"味一名去水。味辛，溫，有小毒","toxic":true,"origin":"一名去水。味辛，溫，有小毒。治咳逆上氣，喉鳴，喘，咽腫，短氣，蠱毒，鬼瘧，疝瘕，癰腫，殺蟲、魚。生川穀。","tags":["咳嗽","氣喘上氣","喉嚨痛","寒熱往來","癰疽瘡瘍","氣短乏力"]},{"name":"巴豆","alias":"巴菽．味辛","grade":"low","qi":"warm","nature":"味一名巴菽．味辛，溫，有大毒","toxic":true,"origin":"一名巴菽．味辛，溫，有大毒。治傷寒，溫瘧，寒熱，破症瘕，結聚堅積，留飲痰癖，大腹水脹，蕩筱五臟六腑，開通閉塞，利水谷道，去惡肉，除鬼毒、蠱疰邪物，殺蟲、魚。生川穀。","tags":["消化不良","惡寒","寒熱往來","水腫","小便不利"]},{"name":"蜀椒","alias":"","grade":"low","qi":"warm","nature":"味辛，溫，有毒","toxic":true,"origin":"味辛，溫，有毒。治邪氣，咳逆，溫中，逐骨節皮膚死肌，寒溼瘁痛，下氣，久服之頭不白，輕身，增年。生川穀。","tags":["咳嗽","關節痺痛"]},{"name":"皂莢","alias":"","grade":"low","qi":"warm","nature":"味辛，鹹，溫，有小毒","toxic":true,"origin":"味辛，鹹，溫，有小毒。治風痺，死肌，邪氣，風頭，淚出，利九竅，殺精物。","tags":["關節痺痛","明目"]},{"name":"柳花","alias":"柳絮","grade":"low","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治風水，黃疸，面熱黑。葉，治馬疥，痂瘡。實，主潰癰，逐膿血。生川澤。一名柳絮。","tags":["癰疽瘡瘍"]},{"name":"楝實","alias":"川楝子","grade":"low","qi":"warm","nature":"味苦，寒，有小毒","toxic":true,"origin":"味苦，寒，有小毒。治溫疾，傷寒，大熱，煩狂，殺三蟲，疥，瘍，利小便水道。生山谷。今名金鈴子。又名川楝子。苦楝子。","tags":["發熱","惡寒","小便不利","癰疽瘡瘍"]},{"name":"郁李仁","alias":"爵李","grade":"low","qi":"neutral","nature":"味酸，平，無毒","toxic":false,"origin":"味酸，平，無毒。治大腹水腫，面目四肢浮腫，利小便水道，根，治齒斷腫，齲齒，堅齒。生高山川穀及丘陵。一名爵李。","tags":["水腫","小便不利"]},{"name":"莽草","alias":"","grade":"low","qi":"warm","nature":"味辛，溫，有毒","toxic":true,"origin":"味辛，溫，有毒。治風頭，癰腫，乳癰，疝瘕，除結氣，疥瘙，殺蟲、魚。生山谷。","tags":["癰疽瘡瘍"]},{"name":"雷丸","alias":"雷矢","grade":"low","qi":"cold","nature":"味一名雷矢。味苦，寒，有小毒","toxic":true,"origin":"一名雷矢。味苦，寒，有小毒。主殺三蟲，逐毒氣，胃中熱，利丈夫，不利女子。作膏摩，除小兒百病。生山谷土中。","tags":["消化不良"]},{"name":"桐葉","alias":"","grade":"low","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治惡蝕瘡著陰。皮，治五痔，殺三蟲，花，主敷豬瘡，飼豬，肥大三倍。生山谷。","tags":["癰疽瘡瘍"]},{"name":"梓白皮","alias":"","grade":"low","qi":"warm","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治熱，去三蟲。花、葉，搗敷豬瘡。飼豬，肥大三倍。生山谷。","tags":["癰疽瘡瘍"]},{"name":"古南","alias":"鬼目","grade":"low","qi":"neutral","nature":"味一名鬼目。味辛，平，有毒","toxic":true,"origin":"一名鬼目。味辛，平，有毒。主養腎氣，內傷陰衰，利筋骨皮毛。實，殺蟲毒，破積聚，逐風痺。生山谷。","tags":["消化不良","關節痺痛"]},{"name":"黃環","alias":"凌泉、大就","grade":"low","qi":"neutral","nature":"味一名凌泉，一名大就。味苦，平，有毒","toxic":true,"origin":"一名凌泉，一名大就。味苦，平，有毒。治蠱毒，鬼疰，鬼魅，邪氣在臓中，除咳逆，寒熱。生山谷。","tags":["咳嗽","寒熱往來"]},{"name":"溲疏","alias":"","grade":"low","qi":"warm","nature":"味辛，寒，無毒","toxic":false,"origin":"味辛，寒，無毒。治身皮膚中熱，除邪氣，止遺溺。生川穀及田野故丘墟地。可作浴湯。","tags":[]},{"name":"鼠李","alias":"","grade":"low","qi":"warm","nature":"味—","toxic":false,"origin":"治寒熱，瘰癧瘡。生田野。今少用。","tags":["寒熱往來","癰疽瘡瘍"]},{"name":"藥實根","alias":"連木","grade":"low","qi":"warm","nature":"味一名連木。味辛，溫，無毒","toxic":false,"origin":"一名連木。味辛，溫，無毒。治邪氣，諸痺疼酸，續絕傷，補骨髓。生山谷。","tags":["關節痺痛","腰膝無力"]},{"name":"欒花","alias":"","grade":"low","qi":"cold","nature":"味苦，寒，無毒","toxic":false,"origin":"味苦，寒，無毒。治目痛，淚出，傷眥，消目腫。生川穀。","tags":["明目"]},{"name":"蔓椒","alias":"豕椒","grade":"low","qi":"warm","nature":"味苦，溫，無毒","toxic":false,"origin":"味苦，溫，無毒。治風寒溼痺歴節疼，除四肢厥氣，膝痛。生川穀及丘冢間。一名豕椒。","tags":["惡寒","關節痺痛","腰膝無力"]},{"name":"豚卵","alias":"豚顛","grade":"low","qi":"warm","nature":"味甘，溫，無毒","toxic":false,"origin":"味甘，溫，無毒。治驚癇，癲疾，鬼疰，蟲毒，除寒熱，奔豚，五癃，邪氣，攣縮。懸蹄，平。主五痔，伏熱在腸，腸癰內蝕。一名豚顛。","tags":["氣喘上氣","心悸驚悸","寒熱往來","筋脈拘攣","小便不利","癰疽瘡瘍"]},{"name":"麋脂","alias":"官脂","grade":"low","qi":"warm","nature":"味辛，溫，無毒","toxic":false,"origin":"味辛，溫，無毒。治癰腫，惡瘡，死肌，風寒溼痺，四肢拘緩不收，風頭腫，氣通腠理。生山谷及淮海邊。一名官脂。","tags":["惡寒","關節痺痛","癰疽瘡瘍"]},{"name":"（鼯）鼠","alias":"","grade":"low","qi":"warm","nature":"味微溫","toxic":false,"origin":"微溫。主墮胎，令產易。生平谷。","tags":["產後"]},{"name":"六畜毛蹄甲","alias":"","grade":"low","qi":"warm","nature":"味鹹，平，有毒","toxic":true,"origin":"味鹹，平，有毒。治鬼疰，蟲毒，寒熱，驚癇，癲，痙，狂走。駱駝毛，尤良。","tags":["心悸驚悸","寒熱往來","筋脈拘攣"]},{"name":"蝦蟆","alias":"","grade":"low","qi":"warm","nature":"味辛，寒，有毒","toxic":true,"origin":"味辛，寒，有毒。治邪氣，破症堅血，癰腫，陰瘡，服之不患熱病。生江湖池澤。","tags":["癰疽瘡瘍"]},{"name":"馬刀","alias":"","grade":"low","qi":"warm","nature":"味辛，微寒，有毒","toxic":true,"origin":"味辛，微寒，有毒。治漏下赤白，寒熱，破石淋，殺禽獸，賊鼠。生江湖池澤及東海。","tags":["寒熱往來","漏下"]},{"name":"蛇蛻","alias":"龍子衣、蛇符、龍子單衣、弓皮","grade":"low","qi":"warm","nature":"味鹹，平，無毒","toxic":false,"origin":"味鹹，平，無毒。治小兒百二十種驚癇，瘈瘲，癲疾，寒熱，腸痔，蟲毒，蛇癇。生川穀及田野。一名龍子衣，一名蛇符，一名龍子單衣，一名弓皮。","tags":["心悸驚悸","寒熱往來","癰疽瘡瘍"]},{"name":"白頸蚯蚓","alias":"","grade":"low","qi":"cold","nature":"味鹹，寒，無毒","toxic":false,"origin":"味鹹，寒，無毒。治蛇瘕，去三蟲，伏屍，鬼疰，蟲毒，殺長蟲。仍自化作水。生平土。今名地龍。","tags":[]},{"name":"翳螉","alias":"","grade":"low","qi":"neutral","nature":"味辛，平，無毒","toxic":false,"origin":"味辛，平，無毒。治久聾，咳逆，毒氣，出刺，出汗。生川穀或人屋間。","tags":["咳嗽"]},{"name":"蜈蚣","alias":"","grade":"low","qi":"warm","nature":"味辛，溫，有毒","toxic":true,"origin":"味辛，溫，有毒。治鬼疰，蟲毒，啖諸蛇、蟲、魚毒，殺鬼物老精，溫瘧，去三蟲。生川穀。","tags":["寒熱往來"]},{"name":"水蛭","alias":"至掌","grade":"low","qi":"neutral","nature":"味鹹平，有毒","toxic":true,"origin":"味鹹平，有毒。主逐惡血，瘀血，月閉，破血瘕，積聚，無子，利水道。生池澤。一名至掌。","tags":["消化不良","經閉","小便不利"]},{"name":"斑蟊（貓）","alias":"龍尾","grade":"low","qi":"warm","nature":"味辛寒，有毒","toxic":true,"origin":"味辛寒，有毒。治寒熱，鬼疰，蟲毒，鼠瘻，惡瘡，疽蝕，死肌，破石癃。生川穀。一名龍尾。","tags":["寒熱往來","小便不利","癰疽瘡瘍"]},{"name":"貝子","alias":"貝齒、大貝","grade":"low","qi":"neutral","nature":"味鹹，平，有毒","toxic":true,"origin":"味鹹，平，有毒。治目翳，鬼疰，腹痛，下血，五癃，利水道。生東海池澤。一名貝齒。又名大貝。","tags":["腹痛","小便不利"]},{"name":"石蠶","alias":"沙蝨","grade":"low","qi":"cold","nature":"味鹹，寒，有毒","toxic":true,"origin":"味鹹，寒，有毒。治五癃，破石淋，墮胎。肉，解結氣，利水道，除熱。生池澤。一名沙蝨。","tags":["發熱","產後","小便不利"]},{"name":"雀甕","alias":"躁舍、知了","grade":"low","qi":"warm","nature":"味甘，平，無毒．","toxic":false,"origin":"味甘，平，無毒．治小兒驚癇，寒熱，結氣，蠱毒，鬼疰。生樹枝間。一名躁舍。又名知了。今名蟬蛻。","tags":["心悸驚悸","寒熱往來"]},{"name":"蜣螂","alias":"蛣蜣","grade":"low","qi":"warm","nature":"味鹹，寒，有毒","toxic":true,"origin":"味鹹，寒，有毒。治小兒驚癇，瘛瘲，腹脹，寒熱，大人癲疾，狂易。生池澤。一名蛣蜣。","tags":["心悸驚悸","寒熱往來"]},{"name":"螻蛄","alias":"蟪蛄、天螻","grade":"low","qi":"cold","nature":"味鹹，寒，無毒","toxic":false,"origin":"味鹹，寒，無毒。治產難，出肉中剌，潰癰腫，下哽噎，解毒，除惡瘡，生平澤。一名蟪蛄，一名天螻。","tags":["癰疽瘡瘍"]},{"name":"馬陸","alias":"百足","grade":"low","qi":"warm","nature":"味辛，溫，有毒","toxic":true,"origin":"味辛，溫，有毒。治腹中大堅症，破積聚，息肉，惡瘡，白禿。生川穀。一名百足。","tags":["消化不良","癰疽瘡瘍"]},{"name":"地膽","alias":"蚖青","grade":"low","qi":"warm","nature":"味辛，寒，有毒","toxic":true,"origin":"味辛，寒，有毒。治鬼疰，寒熱，鼠瘰，惡瘡，死肌，破症瘕，墮胎。生川穀。一名蚖青。","tags":["寒熱往來","產後","癰疽瘡瘍"]},{"name":"鼠婦","alias":"負燔、蝛","grade":"low","qi":"warm","nature":"味酸，溫，無毒","toxic":false,"origin":"味酸，溫，無毒。治氣癃不得小便，婦人月閉，血癥，癇，痙，寒熱，利水道。生平谷及人家地上。一名負燔，一名蝛。","tags":["寒熱往來","筋脈拘攣","經閉","小便不利"]},{"name":"螢火","alias":"夜光","grade":"low","qi":"warm","nature":"味一名夜光。味辛。微溫，無毒","toxic":false,"origin":"一名夜光。味辛。微溫，無毒。主明目，小兒火瘡，傷熱氣，蠱毒，鬼疰，通神精。生階地、池澤。","tags":["發熱","癰疽瘡瘍","明目"]},{"name":"衣魚","alias":"白魚","grade":"low","qi":"warm","nature":"味鹹，溫，無毒","toxic":false,"origin":"味鹹，溫，無毒。治婦人疝瘕，小便不利，小兒中風，項強，皆宜摩之。生平澤。一名白魚。","tags":["小便不利"]},{"name":"桃核仁","alias":"","grade":"low","qi":"neutral","nature":"味苦，平，無毒","toxic":false,"origin":"味苦，平，無毒。治瘀血，血閉瘕，邪氣，殺小蟲。今名桃仁。桃花——殺疰惡鬼，令人好顏色。桃梟——在樹不落，微溫，主殺百鬼精物。桃毛——平，主下血瘕，寒熱積聚，無子。桃蠹——殺鬼，辟邪惡不祥。生川穀。","tags":["消化不良","寒熱往來","經閉"]},{"name":"杏核仁","alias":"","grade":"low","qi":"warm","nature":"味甘，溫，有毒","toxic":true,"origin":"味甘，溫，有毒。治咳逆上氣，腸中雷鳴，喉痺，下氣，產乳，金瘡，寒心，奔豚。生川穀。今名杏仁。","tags":["咳嗽","氣喘上氣","喉嚨痛","關節痺痛","產後","癰疽瘡瘍","金創跌打"]},{"name":"腐婢","alias":"","grade":"low","qi":"warm","nature":"味小豆花也。味辛，平，無毒","toxic":false,"origin":"小豆花也。味辛，平，無毒。治痎瘧，寒熱，邪氣，洩利，陰不起，病酒頭痛。","tags":["腹瀉下利","寒熱往來"]},{"name":"苦瓠","alias":"","grade":"low","qi":"cold","nature":"味苦，寒，有毒","toxic":true,"origin":"味苦，寒，有毒。治大水，面目四肢浮腫，下水，令人吐。生川澤。","tags":["水腫"]},{"name":"水斳","alias":"水英、芹菜","grade":"low","qi":"neutral","nature":"味一名水英。味甘，平，無毒","toxic":false,"origin":"一名水英。味甘，平，無毒。治女子赤沃，止血，養精，保血脈，益氣，令人肥健，嗜食。生南海，池澤。又名芹菜。","tags":["氣短乏力"]},{"name":"彼子","alias":"","grade":"low","qi":"warm","nature":"味甘，溫，有毒","toxic":true,"origin":"味甘，溫，有毒。治腹中邪氣，去三蟲，蛇螫，蠱毒，鬼疰，伏屍。生山谷。第三章增補神農本草經不足部分以下的藥物原不見於神農本草經，但是因為張仲景醫聖在傷寒與金匱中有使用到這些藥物，我想必然在仲師所依循的胎臚藥錄該書之中可以找到，由於該書已經失傳，我不揣冒昧地將它們另外列出，並附上使用說明，以求使經方更為完善。","tags":["惡寒"]}];
 const GRADE_LABEL = {up:"上品 · 養命", mid:"中品 · 養性", low:"下品 · 治病"};
 const GRADE_CLASS = {up:"p-up", mid:"p-mid", low:"p-low"};
 const GRADE_ORDER = {up:0, mid:1, low:2};
+const state = { symptoms:new Set(), grade:"all", qi:"all", excludeToxic:false, name:"" };
 
-/* ===== 狀態 ===== */
-const state = { symptoms:new Set(), grade:"all", qi:"all", excludeToxic:false };
-
-/* ===== 渲染症候 pills ===== */
 const groupsEl = document.getElementById("symptomGroups");
 SYMPTOM_GROUPS.forEach(([name, items])=>{
-  const g = document.createElement("div"); g.className = "group";
-  const lab = document.createElement("span"); lab.className = "group-name"; lab.textContent = name;
-  const pills = document.createElement("div"); pills.className = "pills";
+  const g=document.createElement("div"); g.className="group";
+  const lab=document.createElement("span"); lab.className="group-name"; lab.textContent=name;
+  const pills=document.createElement("div"); pills.className="pills";
   items.forEach(sym=>{
-    const b = document.createElement("button");
-    b.className = "pill"; b.textContent = sym; b.setAttribute("aria-pressed","false");
-    b.addEventListener("click", ()=>{
-      if(state.symptoms.has(sym)){ state.symptoms.delete(sym); b.setAttribute("aria-pressed","false"); }
-      else { state.symptoms.add(sym); b.setAttribute("aria-pressed","true"); }
+    const b=document.createElement("button");
+    b.className="pill"; b.textContent=sym; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",()=>{
+      if(state.symptoms.has(sym)){state.symptoms.delete(sym);b.setAttribute("aria-pressed","false");}
+      else{state.symptoms.add(sym);b.setAttribute("aria-pressed","true");}
       render();
     });
     pills.appendChild(b);
@@ -325,86 +193,59 @@ SYMPTOM_GROUPS.forEach(([name, items])=>{
   g.appendChild(lab); g.appendChild(pills); groupsEl.appendChild(g);
 });
 
-/* ===== 分段篩選器 ===== */
-function wireSeg(id, key){
-  const seg = document.getElementById(id);
+function wireSeg(id,key){
+  const seg=document.getElementById(id);
   seg.querySelectorAll("button").forEach(btn=>{
-    btn.addEventListener("click", ()=>{
+    btn.addEventListener("click",()=>{
       seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));
       btn.setAttribute("aria-pressed","true");
-      state[key] = btn.dataset[key === "grade" ? "g" : "q"];
-      render();
+      state[key]=btn.dataset[key==="grade"?"g":"q"]; render();
     });
   });
 }
-wireSeg("gradeSeg","grade");
-wireSeg("qiSeg","qi");
-
-document.getElementById("excludeToxic").addEventListener("change",(e)=>{
-  state.excludeToxic = e.target.checked; render();
-});
-
-document.getElementById("resetBtn").addEventListener("click", ()=>{
-  state.symptoms.clear(); state.grade="all"; state.qi="all"; state.excludeToxic=false;
+wireSeg("gradeSeg","grade"); wireSeg("qiSeg","qi");
+document.getElementById("excludeToxic").addEventListener("change",e=>{state.excludeToxic=e.target.checked;render();});
+document.getElementById("nameSearch").addEventListener("input",e=>{state.name=e.target.value.trim();render();});
+document.getElementById("resetBtn").addEventListener("click",()=>{
+  state.symptoms.clear(); state.grade="all"; state.qi="all"; state.excludeToxic=false; state.name="";
   document.querySelectorAll(".pill").forEach(p=>p.setAttribute("aria-pressed","false"));
-  document.querySelectorAll(".seg button").forEach(b=>{
-    b.setAttribute("aria-pressed", (b.dataset.g==="all"||b.dataset.q==="all") ? "true":"false");
-  });
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",(b.dataset.g==="all"||b.dataset.q==="all")?"true":"false"));
   document.getElementById("excludeToxic").checked=false;
+  document.getElementById("nameSearch").value="";
   render();
 });
 
-/* ===== 比對與渲染 ===== */
-const resultsEl = document.getElementById("results");
-const countEl = document.getElementById("count");
-
+const resultsEl=document.getElementById("results");
+const countEl=document.getElementById("count");
 function render(){
-  const chosen = [...state.symptoms];
-  let list = DATA
-    .filter(h => state.grade==="all" || h.grade===state.grade)
-    .filter(h => state.qi==="all" || h.qi===state.qi)
-    .filter(h => !state.excludeToxic || !h.toxic)
-    .map(h => {
-      const matched = h.tags.filter(t => state.symptoms.has(t));
-      return {...h, matched, score: matched.length};
-    });
-
+  const chosen=[...state.symptoms];
+  let list=DATA
+    .filter(h=>state.grade==="all"||h.grade===state.grade)
+    .filter(h=>state.qi==="all"||h.qi===state.qi)
+    .filter(h=>!state.excludeToxic||!h.toxic)
+    .filter(h=>!state.name||h.name.includes(state.name)||(h.alias&&h.alias.includes(state.name)))
+    .map(h=>{const matched=(h.tags||[]).filter(t=>state.symptoms.has(t));return {...h,matched,score:matched.length};});
   if(chosen.length){
-    list = list.filter(h => h.score > 0);
-    list.sort((a,b)=> b.score - a.score || GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]);
-    countEl.textContent = `已選 ${chosen.length} 個症候，命中 ${list.length} 味藥`;
-  } else {
-    list.sort((a,b)=> GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]);
-    countEl.textContent = `尚未選擇症候，列出全部 ${list.length} 味藥`;
+    list=list.filter(h=>h.score>0);
+    list.sort((a,b)=>b.score-a.score||GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]);
+    countEl.textContent=`已選 ${chosen.length} 個症候，命中 ${list.length} 味藥`;
+  }else{
+    list.sort((a,b)=>GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]);
+    countEl.textContent=`列出 ${list.length} 味藥`;
   }
-
   if(!list.length){
-    resultsEl.innerHTML = `<div class="empty" style="grid-column:1/-1">
-      <div class="big">查無對應藥材</div>
-      <div>試著減少症候或放寬上方篩選條件。</div></div>`;
+    resultsEl.innerHTML=`<div class="empty" style="grid-column:1/-1"><div class="big">查無對應藥材</div><div>試著減少症候或放寬上方篩選條件。</div></div>`;
     return;
   }
-
-  resultsEl.innerHTML = list.map(h=>{
-    const gc = GRADE_CLASS[h.grade];
-    const alias = h.alias ? `<span class="alias">${h.alias}</span>` : "";
-    const matchedHtml = h.matched.length
-      ? `<div class="matched">${h.matched.map(m=>`<span class="mtag">${m}</span>`).join("")}</div>` : "";
-    const toxicHtml = h.toxic
-      ? `<div class="toxic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L13 12H1z" fill="none" stroke="#B23A2E" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 5v3.2M7 9.7v.1" stroke="#B23A2E" stroke-width="1.3" stroke-linecap="round"/></svg>有毒藥材，須經中醫師依證、依量使用</div>` : "";
-    return `<article class="card ${gc}">
-      <div class="card-top">
-        <span class="herb-name">${h.name}${alias}</span>
-        <span class="grade ${gc}">${GRADE_LABEL[h.grade]}</span>
-      </div>
-      <div class="nature">${h.nature}</div>
-      <p class="origin">${h.origin}</p>
-      ${matchedHtml}
-      ${toxicHtml}
-    </article>`;
+  resultsEl.innerHTML=list.map(h=>{
+    const gc=GRADE_CLASS[h.grade];
+    const alias=h.alias?`<span class="alias">${h.alias}</span>`:"";
+    const matchedHtml=h.matched.length?`<div class="matched">${h.matched.map(m=>`<span class="mtag">${m}</span>`).join("")}</div>`:"";
+    const toxicHtml=h.toxic?`<div class="toxic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L13 12H1z" fill="none" stroke="#B23A2E" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 5v3.2M7 9.7v.1" stroke="#B23A2E" stroke-width="1.3" stroke-linecap="round"/></svg>有毒藥材，須經中醫師依證、依量使用</div>`:"";
+    const noteHtml=h.note?`<details class="studynote"><summary>研讀筆記</summary><div class="note-body">${h.note}<span class="note-src">＊依倪海廈批註本之講解摘要重寫，非逐字原文；僅供研讀，用藥請依專業辨證。</span></div></details>`:"";
+    return `<article class="card ${gc}"><div class="card-top"><span class="herb-name">${h.name}${alias}</span><span class="grade ${gc}">${GRADE_LABEL[h.grade]}</span></div><div class="nature">${h.nature}</div><p class="origin">${h.origin}</p>${matchedHtml}${toxicHtml}${noteHtml}</article>`;
   }).join("");
 }
-
 render();
 </script>
 </body>
