@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神農本草經 · 症候對照</title>
+<style>
+  :root{
+    --paper:#F4F0E6; --paper-2:#FBF9F2; --paper-3:#EFE9DB;
+    --ink:#2B2622; --ink-soft:#6B6358; --ink-faint:#938A7C;
+    --line:#DAD2C1; --line-soft:#E6DFCF;
+    --jade:#3E7C6A; --jade-bg:#E7EFE9; --jade-ink:#2A5849;
+    --ochre:#A9791C; --ochre-bg:#F3EAD3; --ochre-ink:#7A560F;
+    --cinnabar:#B23A2E; --cinnabar-bg:#F4E1DC; --cinnabar-ink:#8A271E;
+    --radius:10px;
+    --font-serif:"Songti TC","STSong","Noto Serif CJK TC","Source Han Serif TC","SimSun",serif;
+    --font-sans:"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC","Heiti TC","Microsoft YaHei",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:var(--font-sans);
+    line-height:1.7; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px;}
+
+  /* ---- header ---- */
+  header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px;}
+  .seal{display:inline-flex;align-items:center;justify-content:center;
+    width:46px;height:46px;border:1.5px solid var(--cinnabar);border-radius:6px;
+    color:var(--cinnabar);font-family:var(--font-serif);font-size:13px;line-height:1.05;
+    letter-spacing:1px;text-align:center;flex:none;}
+  .title-row{display:flex;align-items:center;gap:16px;}
+  h1{font-family:var(--font-serif);font-size:30px;font-weight:500;margin:0;letter-spacing:2px;}
+  .subtitle{color:var(--ink-soft);font-size:14px;margin:6px 0 0;letter-spacing:1px;}
+  .disclaimer{margin-top:16px;background:var(--paper-3);border:1px solid var(--line-soft);
+    border-left:3px solid var(--cinnabar);border-radius:0 6px 6px 0;
+    padding:10px 14px;font-size:13px;color:var(--ink-soft);line-height:1.6;}
+  .disclaimer b{color:var(--cinnabar-ink);font-weight:500;}
+
+  /* ---- controls ---- */
+  .panel{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:24px;}
+  .panel-label{font-family:var(--font-serif);font-size:16px;letter-spacing:1px;
+    color:var(--ink);margin:0 0 4px;}
+  .panel-hint{font-size:13px;color:var(--ink-faint);margin:0 0 16px;}
+  .group{margin-bottom:14px;}
+  .group:last-child{margin-bottom:0;}
+  .group-name{display:inline-block;min-width:74px;font-size:13px;color:var(--jade-ink);
+    font-family:var(--font-serif);letter-spacing:2px;vertical-align:top;padding-top:6px;}
+  .pills{display:inline-flex;flex-wrap:wrap;gap:8px;width:calc(100% - 80px);}
+  .pill{font-family:var(--font-sans);font-size:13.5px;color:var(--ink-soft);
+    background:var(--paper);border:1px solid var(--line);border-radius:16px;
+    padding:5px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+    user-select:none;}
+  .pill:hover{border-color:var(--jade);color:var(--jade-ink);}
+  .pill[aria-pressed="true"]{background:var(--jade);border-color:var(--jade);color:#fff;}
+  .pill:focus-visible{outline:2px solid var(--jade);outline-offset:2px;}
+
+  .filters{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:center;
+    margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);}
+  .filter-block{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink-soft);}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  .seg button{font-family:var(--font-sans);font-size:13px;color:var(--ink-soft);
+    background:var(--paper);border:none;border-right:1px solid var(--line);
+    padding:5px 12px;cursor:pointer;transition:background .15s,color .15s;}
+  .seg button:last-child{border-right:none;}
+  .seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper);}
+  .seg button:focus-visible{outline:2px solid var(--jade);outline-offset:-2px;}
+  .chk{display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;}
+  .chk input{width:16px;height:16px;accent-color:var(--cinnabar);cursor:pointer;}
+  .reset{margin-left:auto;font-family:var(--font-sans);font-size:13px;color:var(--ink-faint);
+    background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+  .reset:hover{color:var(--cinnabar);}
+
+  /* ---- results ---- */
+  .result-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;}
+  .result-head h2{font-family:var(--font-serif);font-size:18px;font-weight:500;
+    letter-spacing:1px;margin:0;}
+  .count{font-size:13px;color:var(--ink-faint);}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:var(--radius);
+    border-left-width:4px;padding:16px 18px;transition:transform .15s,box-shadow .15s;}
+  .card.p-up{border-left-color:var(--jade);}
+  .card.p-mid{border-left-color:var(--ochre);}
+  .card.p-low{border-left-color:var(--cinnabar);}
+  .card:hover{transform:translateY(-2px);box-shadow:0 4px 14px rgba(43,38,34,.08);}
+  .card-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+  .herb-name{font-family:var(--font-serif);font-size:21px;font-weight:500;letter-spacing:1px;}
+  .alias{font-size:12px;color:var(--ink-faint);margin-left:8px;font-family:var(--font-sans);}
+  .grade{font-size:12px;font-family:var(--font-serif);letter-spacing:1px;padding:2px 9px;
+    border-radius:12px;white-space:nowrap;flex:none;}
+  .grade.p-up{background:var(--jade-bg);color:var(--jade-ink);}
+  .grade.p-mid{background:var(--ochre-bg);color:var(--ochre-ink);}
+  .grade.p-low{background:var(--cinnabar-bg);color:var(--cinnabar-ink);}
+  .nature{font-size:13px;color:var(--ink-soft);margin:6px 0 10px;letter-spacing:.5px;}
+  .nature .dot{color:var(--line);margin:0 6px;}
+  .origin{font-family:var(--font-serif);font-size:15px;line-height:1.85;color:var(--ink);
+    background:var(--paper-3);border-radius:6px;padding:9px 12px;margin:0 0 12px;letter-spacing:.5px;}
+  .matched{display:flex;flex-wrap:wrap;gap:6px;}
+  .mtag{font-size:12px;background:var(--jade-bg);color:var(--jade-ink);
+    border-radius:11px;padding:2px 9px;}
+  .toxic{margin-top:11px;display:flex;align-items:center;gap:7px;
+    font-size:12.5px;color:var(--cinnabar-ink);background:var(--cinnabar-bg);
+    border-radius:6px;padding:6px 10px;line-height:1.5;}
+  .toxic svg{flex:none;}
+  .empty{text-align:center;padding:48px 20px;color:var(--ink-faint);}
+  .empty .big{font-family:var(--font-serif);font-size:18px;color:var(--ink-soft);margin-bottom:8px;}
+
+  footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--ink-faint);line-height:1.7;}
+
+  @media(max-width:680px){
+    .grid{grid-template-columns:1fr;}
+    h1{font-size:25px;}
+    .group-name{display:block;min-width:0;padding-top:0;margin-bottom:6px;}
+    .pills{width:100%;}
+    .reset{margin-left:0;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="title-row">
+      <span class="seal">神農<br>本經</span>
+      <div>
+        <h1>神農本草經 · 症候對照</h1>
+        <p class="subtitle">選擇症候，對照《本經》所載主治藥材</p>
+      </div>
+    </div>
+    <p class="disclaimer">
+      本工具為《神農本草經》<b>古籍對照研讀</b>之用，僅呈現原典所載主治，非醫療診斷或處方建議。
+      下品多毒、攻邪之藥以<b>朱砂色</b>標示，實際用藥與劑量請諮詢合格中醫師。
+    </p>
+  </header>
+
+  <section class="panel" aria-label="症候選擇">
+    <p class="panel-label">一、選擇症候</p>
+    <p class="panel-hint">可複選；下方依「本經主治命中數」由多到少排列。</p>
+    <div id="symptomGroups"></div>
+
+    <div class="filters">
+      <div class="filter-block">
+        <span>三品</span>
+        <div class="seg" id="gradeSeg" role="group" aria-label="三品篩選">
+          <button data-g="all" aria-pressed="true">全部</button>
+          <button data-g="up" aria-pressed="false">上品</button>
+          <button data-g="mid" aria-pressed="false">中品</button>
+          <button data-g="low" aria-pressed="false">下品</button>
+        </div>
+      </div>
+      <div class="filter-block">
+        <span>藥性</span>
+        <div class="seg" id="qiSeg" role="group" aria-label="寒熱藥性篩選">
+          <button data-q="all" aria-pressed="true">不限</button>
+          <button data-q="warm" aria-pressed="false">溫熱</button>
+          <button data-q="cold" aria-pressed="false">寒涼</button>
+          <button data-q="neutral" aria-pressed="false">平</button>
+        </div>
+      </div>
+      <label class="chk">
+        <input type="checkbox" id="excludeToxic">
+        <span>排除有毒藥材</span>
+      </label>
+      <button class="reset" id="resetBtn">清除全部</button>
+    </div>
+  </section>
+
+  <section aria-label="對照結果">
+    <div class="result-head">
+      <h2>對照結果</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="results" aria-live="polite"></div>
+  </section>
+
+  <footer>
+    種子資料庫含 30 味藥，橫跨上、中、下三品，主治原文錄自《神農本草經》。
+    《本經》為後世輯校之作，顧觀光、孫星衍、森立之、尚志鈞等諸家輯本文字略有出入；
+    擴充資料時建議擇定一種底本以求一致。症候標籤為現代對照之歸納，非原典用語。
+  </footer>
+
+</div>
+
+<script>
+/* ===== 症候詞表（受控詞彙，依九類分組）===== */
+const SYMPTOM_GROUPS = [
+  ["呼吸", ["咳嗽","氣喘上氣","喉嚨痛"]],
+  ["消化", ["腹痛","腹瀉下利","嘔吐","消化不良","口乾舌燥"]],
+  ["心神", ["心悸驚悸","心神不寧","健忘"]],
+  ["寒熱", ["發熱","惡寒","寒熱往來","消渴"]],
+  ["筋骨", ["關節痺痛","筋脈拘攣","腰膝無力"]],
+  ["婦人", ["經閉","漏下","產後"]],
+  ["水腫小便", ["水腫","小便不利"]],
+  ["瘡瘍外科", ["癰疽瘡瘍","金創跌打"]],
+  ["補虛", ["體虛羸瘦","氣短乏力","明目"]],
+];
+
+/* ===== 藥材資料庫（種子集，主治原文錄自《神農本草經》）=====
+   grade: up=上品 / mid=中品 / low=下品
+   qi:   warm=溫熱 / cold=寒涼 / neutral=平
+   toxic: 是否有毒                                              */
+const DATA = [
+  {name:"人參",alias:"人銜",grade:"up",qi:"cold",nature:"味甘，微寒",toxic:false,
+   origin:"主補五藏，安精神，定魂魄，止驚悸，除邪氣，明目，開心益智。",
+   tags:["體虛羸瘦","氣短乏力","明目","心悸驚悸","心神不寧"]},
+  {name:"甘草",alias:"美草、蜜甘",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
+   origin:"主五藏六府寒熱邪氣，堅筋骨，長肌肉，倍力，金創尰，解毒。",
+   tags:["寒熱往來","腰膝無力","金創跌打","氣短乏力"]},
+  {name:"黃連",alias:"王連",grade:"up",qi:"cold",nature:"味苦，寒",toxic:false,
+   origin:"主熱氣，目痛眥傷泣出，明目，腸澼腹痛下利，婦人陰中腫痛。",
+   tags:["發熱","明目","腹痛","腹瀉下利"]},
+  {name:"乾地黃",alias:"地髓",grade:"up",qi:"cold",nature:"味甘，寒",toxic:false,
+   origin:"主折跌絕筋，傷中，逐血痺，填骨髓，長肌肉。作湯除寒熱積聚。",
+   tags:["關節痺痛","腰膝無力","寒熱往來","金創跌打"]},
+  {name:"茯苓",alias:"茯菟",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
+   origin:"主胸脅逆氣，憂恚驚邪恐悸，心下結痛，寒熱煩滿欬逆，口焦舌乾，利小便。",
+   tags:["心悸驚悸","心神不寧","寒熱往來","氣喘上氣","口乾舌燥","小便不利"]},
+  {name:"白朮",alias:"山薊",grade:"up",qi:"warm",nature:"味苦，溫",toxic:false,
+   origin:"主風寒濕痺死肌，痙，疸，止汗，除熱，消食。",
+   tags:["關節痺痛","發熱","消化不良"]},
+  {name:"菊花",alias:"節華",grade:"up",qi:"neutral",nature:"味苦，平",toxic:false,
+   origin:"主風頭眩腫痛，目欲脫，淚出，皮膚死肌，惡風濕痺。",
+   tags:["明目","關節痺痛"]},
+  {name:"麥門冬",alias:"羊韭",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
+   origin:"主心腹結氣，傷中傷飽，胃絡脈絕，羸瘦短氣。",
+   tags:["消化不良","體虛羸瘦","氣短乏力"]},
+  {name:"五味子",alias:"會及",grade:"up",qi:"warm",nature:"味酸，溫",toxic:false,
+   origin:"主益氣，欬逆上氣，勞傷羸瘦，補不足，強陰，益男子精。",
+   tags:["氣喘上氣","氣短乏力","體虛羸瘦"]},
+  {name:"大棗",alias:"乾棗、美棗",grade:"up",qi:"neutral",nature:"味甘，平",toxic:false,
+   origin:"主心腹邪氣，安中養脾，平胃氣，補少氣、少津液，身中不足，大驚，和百藥。",
+   tags:["消化不良","心悸驚悸","氣短乏力","口乾舌燥"]},
+  {name:"枸杞",alias:"杞根、地骨",grade:"up",qi:"cold",nature:"味苦，寒",toxic:false,
+   origin:"主五內邪氣，熱中消渴，周痺。久服堅筋骨，輕身不老。",
+   tags:["消渴","關節痺痛","腰膝無力"]},
+  {name:"牛膝",alias:"百倍",grade:"up",qi:"neutral",nature:"味苦、酸",toxic:false,
+   origin:"主寒濕痿痺，四肢拘攣，膝痛不可屈伸，逐血氣，傷熱火爛，墮胎。",
+   tags:["關節痺痛","筋脈拘攣","腰膝無力","經閉"]},
+  {name:"車前子",alias:"當道",grade:"up",qi:"cold",nature:"味甘，寒",toxic:false,
+   origin:"主氣癃，止痛，利水道小便，除濕痺。",
+   tags:["小便不利","關節痺痛"]},
+  {name:"黃耆",alias:"戴糝",grade:"up",qi:"warm",nature:"味甘，微溫",toxic:false,
+   origin:"主癰疽久敗創，排膿止痛，大風癩疾，五痔鼠瘻，補虛，小兒百病。",
+   tags:["癰疽瘡瘍","體虛羸瘦","氣短乏力"]},
+  {name:"細辛",alias:"小辛",grade:"up",qi:"warm",nature:"味辛，溫",toxic:false,
+   origin:"主欬逆，頭痛腦動，百節拘攣，風濕痺痛死肌。",
+   tags:["咳嗽","氣喘上氣","關節痺痛","筋脈拘攣"]},
+  {name:"當歸",alias:"乾歸",grade:"mid",qi:"warm",nature:"味甘，溫",toxic:false,
+   origin:"主欬逆上氣，溫瘧寒熱洗洗在皮膚中，婦人漏下絕子，諸惡創瘍金創。",
+   tags:["氣喘上氣","寒熱往來","發熱","漏下","經閉","癰疽瘡瘍","金創跌打"]},
+  {name:"芍藥",alias:"白朮（別稱）",grade:"mid",qi:"neutral",nature:"味苦，平",toxic:false,
+   origin:"主邪氣腹痛，除血痺，破堅積，寒熱疝瘕，止痛，利小便，益氣。",
+   tags:["腹痛","寒熱往來","小便不利","經閉","氣短乏力"]},
+  {name:"乾薑",alias:"",grade:"mid",qi:"warm",nature:"味辛，溫",toxic:false,
+   origin:"主胸滿欬逆上氣，溫中止血，出汗，逐風濕痺，腸澼下利。",
+   tags:["氣喘上氣","腹瀉下利","關節痺痛"]},
+  {name:"麻黃",alias:"龍沙",grade:"mid",qi:"warm",nature:"味苦，溫",toxic:false,
+   origin:"主中風傷寒頭痛，溫瘧，發表出汗，去邪熱氣，止欬逆上氣，除寒熱，破癥堅積聚。",
+   tags:["咳嗽","氣喘上氣","發熱","惡寒","寒熱往來"]},
+  {name:"葛根",alias:"雞齊根",grade:"mid",qi:"neutral",nature:"味甘，平",toxic:false,
+   origin:"主消渴，身大熱，嘔吐，諸痺，起陰氣，解諸毒。",
+   tags:["發熱","消渴","嘔吐","關節痺痛"]},
+  {name:"黃芩",alias:"腐腸",grade:"mid",qi:"neutral",nature:"味苦，平",toxic:false,
+   origin:"主諸熱黃疸，腸澼洩利，逐水，下血閉，惡創疽蝕火瘍。",
+   tags:["發熱","腹瀉下利","小便不利","經閉","癰疽瘡瘍"]},
+  {name:"知母",alias:"蚳母",grade:"mid",qi:"cold",nature:"味苦，寒",toxic:false,
+   origin:"主消渴熱中，除邪氣，肢體浮腫，下水，補不足，益氣。",
+   tags:["消渴","發熱","水腫","小便不利","氣短乏力"]},
+  {name:"厚朴",alias:"厚皮",grade:"mid",qi:"warm",nature:"味苦，溫",toxic:false,
+   origin:"主中風傷寒，頭痛，寒熱，驚悸氣，血痺，死肌，去三蟲。",
+   tags:["寒熱往來","惡寒","心悸驚悸"]},
+  {name:"桔梗",alias:"利如、白藥",grade:"mid",qi:"warm",nature:"味辛，微溫（有小毒）",toxic:true,
+   origin:"主胸脅痛如刀刺，腹滿腸鳴幽幽，驚恐悸氣。",
+   tags:["腹痛","心悸驚悸","心神不寧"]},
+  {name:"梔子",alias:"木丹",grade:"mid",qi:"cold",nature:"味苦，寒",toxic:false,
+   origin:"主五內邪氣，胃中熱氣，面赤酒皰皶鼻，白癩赤癩創瘍。",
+   tags:["發熱","癰疽瘡瘍"]},
+  {name:"附子",alias:"",grade:"low",qi:"warm",nature:"味辛，溫（大毒）",toxic:true,
+   origin:"主風寒欬逆邪氣，溫中，金創，破癥堅積聚血瘕，寒濕踒躄拘攣，膝痛不能行步。",
+   tags:["氣喘上氣","惡寒","金創跌打","筋脈拘攣","腰膝無力","關節痺痛"]},
+  {name:"大黃",alias:"黃良",grade:"low",qi:"cold",nature:"味苦，寒（峻下）",toxic:true,
+   origin:"主下瘀血，血閉寒熱，破癥瘕積聚，留飲宿食，蕩滌腸胃，推陳致新，通利水穀，調中化食。",
+   tags:["經閉","消化不良","發熱","寒熱往來"]},
+  {name:"半夏",alias:"地文、水玉",grade:"low",qi:"neutral",nature:"味辛，平（有毒）",toxic:true,
+   origin:"主傷寒寒熱，心下堅，下氣，喉咽腫痛，頭眩胸脹，欬逆腸鳴，止汗。",
+   tags:["寒熱往來","發熱","咳嗽","氣喘上氣","喉嚨痛","消化不良"]},
+  {name:"杏核仁",alias:"杏仁",grade:"low",qi:"warm",nature:"味甘，溫（有小毒）",toxic:true,
+   origin:"主欬逆上氣雷鳴，喉痺，下氣，產乳金創，寒心，賁豚。",
+   tags:["咳嗽","氣喘上氣","喉嚨痛","產後","金創跌打"]},
+  {name:"巴豆",alias:"巴菽",grade:"low",qi:"warm",nature:"味辛，溫（大毒）",toxic:true,
+   origin:"主傷寒溫瘧寒熱，破癥瘕結聚堅積，留飲痰癖，大腹水脹，蕩練五藏六府，開通閉塞，利水穀道。",
+   tags:["發熱","寒熱往來","水腫","消化不良"]},
+];
+
+const GRADE_LABEL = {up:"上品 · 養命", mid:"中品 · 養性", low:"下品 · 治病"};
+const GRADE_CLASS = {up:"p-up", mid:"p-mid", low:"p-low"};
+const GRADE_ORDER = {up:0, mid:1, low:2};
+
+/* ===== 狀態 ===== */
+const state = { symptoms:new Set(), grade:"all", qi:"all", excludeToxic:false };
+
+/* ===== 渲染症候 pills ===== */
+const groupsEl = document.getElementById("symptomGroups");
+SYMPTOM_GROUPS.forEach(([name, items])=>{
+  const g = document.createElement("div"); g.className = "group";
+  const lab = document.createElement("span"); lab.className = "group-name"; lab.textContent = name;
+  const pills = document.createElement("div"); pills.className = "pills";
+  items.forEach(sym=>{
+    const b = document.createElement("button");
+    b.className = "pill"; b.textContent = sym; b.setAttribute("aria-pressed","false");
+    b.addEventListener("click", ()=>{
+      if(state.symptoms.has(sym)){ state.symptoms.delete(sym); b.setAttribute("aria-pressed","false"); }
+      else { state.symptoms.add(sym); b.setAttribute("aria-pressed","true"); }
+      render();
+    });
+    pills.appendChild(b);
+  });
+  g.appendChild(lab); g.appendChild(pills); groupsEl.appendChild(g);
+});
+
+/* ===== 分段篩選器 ===== */
+function wireSeg(id, key){
+  const seg = document.getElementById(id);
+  seg.querySelectorAll("button").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));
+      btn.setAttribute("aria-pressed","true");
+      state[key] = btn.dataset[key === "grade" ? "g" : "q"];
+      render();
+    });
+  });
+}
+wireSeg("gradeSeg","grade");
+wireSeg("qiSeg","qi");
+
+document.getElementById("excludeToxic").addEventListener("change",(e)=>{
+  state.excludeToxic = e.target.checked; render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", ()=>{
+  state.symptoms.clear(); state.grade="all"; state.qi="all"; state.excludeToxic=false;
+  document.querySelectorAll(".pill").forEach(p=>p.setAttribute("aria-pressed","false"));
+  document.querySelectorAll(".seg button").forEach(b=>{
+    b.setAttribute("aria-pressed", (b.dataset.g==="all"||b.dataset.q==="all") ? "true":"false");
+  });
+  document.getElementById("excludeToxic").checked=false;
+  render();
+});
+
+/* ===== 比對與渲染 ===== */
+const resultsEl = document.getElementById("results");
+const countEl = document.getElementById("count");
+
+function render(){
+  const chosen = [...state.symptoms];
+  let list = DATA
+    .filter(h => state.grade==="all" || h.grade===state.grade)
+    .filter(h => state.qi==="all" || h.qi===state.qi)
+    .filter(h => !state.excludeToxic || !h.toxic)
+    .map(h => {
+      const matched = h.tags.filter(t => state.symptoms.has(t));
+      return {...h, matched, score: matched.length};
+    });
+
+  if(chosen.length){
+    list = list.filter(h => h.score > 0);
+    list.sort((a,b)=> b.score - a.score || GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]);
+    countEl.textContent = `已選 ${chosen.length} 個症候，命中 ${list.length} 味藥`;
+  } else {
+    list.sort((a,b)=> GRADE_ORDER[a.grade]-GRADE_ORDER[b.grade]);
+    countEl.textContent = `尚未選擇症候，列出全部 ${list.length} 味藥`;
+  }
+
+  if(!list.length){
+    resultsEl.innerHTML = `<div class="empty" style="grid-column:1/-1">
+      <div class="big">查無對應藥材</div>
+      <div>試著減少症候或放寬上方篩選條件。</div></div>`;
+    return;
+  }
+
+  resultsEl.innerHTML = list.map(h=>{
+    const gc = GRADE_CLASS[h.grade];
+    const alias = h.alias ? `<span class="alias">${h.alias}</span>` : "";
+    const matchedHtml = h.matched.length
+      ? `<div class="matched">${h.matched.map(m=>`<span class="mtag">${m}</span>`).join("")}</div>` : "";
+    const toxicHtml = h.toxic
+      ? `<div class="toxic"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1L13 12H1z" fill="none" stroke="#B23A2E" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 5v3.2M7 9.7v.1" stroke="#B23A2E" stroke-width="1.3" stroke-linecap="round"/></svg>有毒藥材，須經中醫師依證、依量使用</div>` : "";
+    return `<article class="card ${gc}">
+      <div class="card-top">
+        <span class="herb-name">${h.name}${alias}</span>
+        <span class="grade ${gc}">${GRADE_LABEL[h.grade]}</span>
+      </div>
+      <div class="nature">${h.nature}</div>
+      <p class="origin">${h.origin}</p>
+      ${matchedHtml}
+      ${toxicHtml}
+    </article>`;
+  }).join("");
+}
+
+render();
+</script>
+</body>
+</html>
